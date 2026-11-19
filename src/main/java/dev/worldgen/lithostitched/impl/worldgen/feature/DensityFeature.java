@@ -5,6 +5,7 @@ import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.worldgen.lithostitched.impl.Lithostitched;
+import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;
 import dev.worldgen.lithostitched.impl.worldgen.util.DensitySelector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -19,10 +20,7 @@ import net.minecraft.world.level.levelgen.densityfunction.*;
 import net.minecraft.world.level.levelgen.feature.Feature;
 import net.minecraft.world.level.levelgen.feature.stateproviders.BlockStateProvider;
 
-public record DensityFeature(Vec3i min, Vec3i max, DensityFunction densityFunction, DensitySelector<Holder<BlockStateProvider>> selector) implements Feature {
-	public static final ContextKey<Vec3i> ABSOLUTE_POS = new ContextKey<>(Lithostitched.id("absolute_pos"));
-	public static final ContextKey<Vec3i> RELATIVE_POS = new ContextKey<>(Lithostitched.id("relative_pos"));
-	
+public record DensityFeature(Vec3i min, Vec3i max, DensityFunction shapingFunction, DensityFunction materialFunction, DensitySelector<Holder<BlockStateProvider>> materialSelector) implements Feature {
 	private static final Codec<Vec3i> XZ_BOUND_OFFSET_CODEC = Vec3i.CODEC.validate(vec -> {
 		if (Math.abs(vec.getX()) <= 32 && Math.abs(vec.getZ()) <= 32) {
 			return DataResult.success(vec);
@@ -33,8 +31,9 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction densityFuncti
 	public static final MapCodec<DensityFeature> CODEC = RecordCodecBuilder.<DensityFeature>mapCodec(instance -> instance.group(
 		XZ_BOUND_OFFSET_CODEC.fieldOf("min_offset").forGetter(DensityFeature::min),
 		XZ_BOUND_OFFSET_CODEC.fieldOf("max_offset").forGetter(DensityFeature::max),
-		DensityFunction.CODEC.fieldOf("density_function").forGetter(DensityFeature::densityFunction),
-		DensitySelector.codec(BlockStateProvider.CODEC).fieldOf("selector").forGetter(DensityFeature::selector)
+		DensityFunction.CODEC.fieldOf("shaping_function").forGetter(DensityFeature::shapingFunction),
+		DensityFunction.CODEC.fieldOf("material_function").forGetter(DensityFeature::materialFunction),
+		DensitySelector.codec(BlockStateProvider.CODEC).fieldOf("material_selector").forGetter(DensityFeature::materialSelector)
 	).apply(instance, DensityFeature::new)).validate(
 		f -> f.min.getX() <= f.max.getX() && f.min.getY() <= f.max.getY() && f.min.getZ() <= f.max.getZ()
 			? DataResult.success(f)
@@ -50,7 +49,8 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction densityFuncti
 	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
 		BlockPos bottomCorner = origin.offset(this.min);
 		
-		DensitySampler sampler = level.getLevel().getChunkSource().randomState().getSampler(this.densityFunction);
+		DensitySampler shapingSampler = level.getLevel().getChunkSource().randomState().getSampler(this.shapingFunction);
+		DensitySampler materialSampler = level.getLevel().getChunkSource().randomState().getSampler(this.materialFunction);
 		SamplerContext context = SamplerContext.builder()
 			.enableCaches()
 			.setUserFields(getContextMap(bottomCorner))
@@ -61,17 +61,22 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction densityFuncti
 		int sizeZ = this.max.getZ() - this.min.getZ();
 		
 		DensityVolume volume = new DensityVolume(sizeX, sizeY, sizeZ, bottomCorner.getX(), bottomCorner.getY(), bottomCorner.getZ());
-		DensityBuffer buffer = DensityBuffer.createUnpooled(volume.size());
-		sampler.sampleVolume(context, buffer, volume);
+		
+		DensityBuffer shapingBuffer = DensityBuffer.createUnpooled(volume.size());
+		DensityBuffer materialBuffer = DensityBuffer.createUnpooled(volume.size());
+		shapingSampler.sampleVolume(context, shapingBuffer, volume);
+		materialSampler.sampleVolume(context, materialBuffer, volume);
 		
 		for (int x = 0; x < sizeX; x++) {
 			for (int y = 0; y < sizeY; y++) {
 				for (int z = 0; z < sizeZ; z++) {
 					int index = volume.indexUnchecked(x, y, z);
 					
-					float density = buffer.get(index);
+					if (shapingBuffer.get(index) <= 0) continue;
+					
+					float density = materialBuffer.get(index);
 					BlockPos pos = bottomCorner.offset(x, y, z);
-					BlockState state = this.selector.pick(density).value().getOptionalState(level, random, pos);
+					BlockState state = this.materialSelector.pick(density).value().getOptionalState(level, random, pos);
 					if (state != null) {
 						level.setBlock(pos, state, 3);
 					}
@@ -84,8 +89,8 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction densityFuncti
 	
 	private ContextMap getContextMap(BlockPos bottomCorner) {
 		return ContextMap.builder()
-			.set(ABSOLUTE_POS, bottomCorner)
-			.set(RELATIVE_POS, this.min)
+			.set(AnchoredFunction.ABSOLUTE_POS, bottomCorner)
+			.set(AnchoredFunction.RELATIVE_POS, this.min)
 			.build();
 	}
 }

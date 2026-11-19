@@ -1,9 +1,10 @@
 {
   "type": "lithostitched:density",
-  "min_offset": [-12, -12, -12],
-  "max_offset": [12, 12, 12],
-  "density_function": {
-    "type": "lithostitched:relative_anchor",
+  "min_offset": [-16, -16, -16],
+  "max_offset": [16, 16, 16],
+  "shaping_function": {
+    "type": "lithostitched:anchored",
+    "anchor": "relative",
     "input": {
       "type": "minecraft:spline",
       "spline": {
@@ -14,12 +15,17 @@
         },
         "points": [
           {
-            "location": 6,
+            "location": 8,
+            "derivative": 0,
+            "value": -0.25
+          },
+          {
+            "location": 12,
             "derivative": 0,
             "value": 0.25
           },
           {
-            "location": 12,
+            "location": 16,
             "derivative": 0,
             "value": -0.25
           }
@@ -27,22 +33,84 @@
       }
     }
   },
-  "selector": {
+  "material_function": {
+    "type": "lithostitched:anchored",
+    "anchor": "relative",
+    "input": {
+      "type": "lithostitched:remainder",
+      "left": {
+        "type": "minecraft:add",
+        "left": {
+          "type": "minecraft:mul",
+          "left": 2,
+          "right": {
+            "type": "minecraft:add",
+            "left": 3.15,
+            "right": {
+              "type": "lithostitched:atan2",
+              "left": {
+                "type": "minecraft:gradient",
+                "axis": "x",
+                "from_coordinate": -12,
+                "to_coordinate": 12,
+                "from_value": -12,
+                "to_value": 12
+              },
+              "right": {
+                "type": "minecraft:gradient",
+                "axis": "z",
+                "from_coordinate": -12,
+                "to_coordinate": 12,
+                "from_value": -12,
+                "to_value": 12
+              }
+            }
+          }
+        },
+        "right": {
+          "type": "minecraft:mul",
+          "left": 10,
+          "right": {
+            "type": "minecraft:abs",
+            "input": {
+              "type": "lithostitched:anchored",
+              "anchor": "absolute",
+              "sample_once": true,
+              "input": {
+                "type": "minecraft:noise",
+                "noise": "minecraft:surface",
+                "xz_scale": 1,
+                "y_scale": 0
+              }
+            }
+          }
+        }
+      },
+      "right": 6.2832
+    }
+  },
+  "material_selector": {
     "entries": [
       {
-        "acceptable_density": [0.01, 0.1],
+        "acceptable_density": [0, 0.5],
+        "value": {
+          "id": "minecraft:moss_block"
+        }
+      },
+      {
+        "acceptable_density": [0.5, 1],
         "value": {
           "id": "minecraft:mossy_cobblestone"
         }
       },
       {
-        "acceptable_density": [0.1, 0.2],
+        "acceptable_density": [1, 1.5],
         "value": {
           "id": "minecraft:cobblestone"
         }
       },
       {
-        "acceptable_density": [0.2, 1],
+        "acceptable_density": [1.5, 2],
         "value": {
           "id": "minecraft:stone"
         }

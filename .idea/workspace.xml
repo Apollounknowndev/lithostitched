@@ -4,24 +4,18 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe28feff-e22b-494a-ae5d-d85e05a48c48" name="Changes" comment="Density feature/processor experiments, injector biome source optimizations">
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/modifier/target/HolderTargets.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/AllOfTarget.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/AnyOfTarget.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/NotTarget.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/structure/FromBiomeTarget.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/lithostitched/worldgen_modifier/set_structure_spawn_condition.json" afterDir="false" />
+    <list default="true" id="fe28feff-e22b-494a-ae5d-d85e05a48c48" name="Changes" comment="HolderTarget refactoring and explansions">
+      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/Atan2Function.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/RemainderFunction.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/registry/LithostitchedBuiltInRegistries.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/registry/LithostitchedBuiltInRegistries.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/modifier/WorldgenModifier.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/modifier/WorldgenModifier.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/modifier/target/HolderTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/modifier/target/HolderTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/AddFeaturesModifier.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/AddFeaturesModifier.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/AnyTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/AnyTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/HolderSetTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/HolderSetTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/RegexTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/RegexTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/biome/ClimateTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/biome/ClimateTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/biome/HasFeatureTarget.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/modifier/target/biome/HasFeatureTarget.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/lithostitched/worldgen_modifier/add_features.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/lithostitched/worldgen_modifier/add_features.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/densityfunction/LithostitchedDensityFunctions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/densityfunction/LithostitchedDensityFunctions.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/feature/AbsoluteAnchorFunction.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/feature/RelativeAnchorFunction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/AnchoredFunction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/DensityFeature.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/DensityFeature.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/processor/DensityProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/processor/DensityProcessor.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/feature/density.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/feature/density.json" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/placed_feature/density.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/placed_feature/density.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -199,10 +193,10 @@
       <recent name="dev.worldgen.lithostitched.worldgen.bandlands" />
     </key>
     <key name="CopyClassDialog.RECENTS_KEY">
-      <recent name="dev.worldgen.lithostitched.impl.worldgen.modifier.target" />
       <recent name="dev.worldgen.lithostitched.impl.worldgen.densityfunction" />
-      <recent name="dev.worldgen.lithostitched.impl.worldgen.stateprovider" />
       <recent name="dev.worldgen.lithostitched.impl.worldgen.densityfunction.feature" />
+      <recent name="dev.worldgen.lithostitched.impl.worldgen.modifier.target" />
+      <recent name="dev.worldgen.lithostitched.impl.worldgen.stateprovider" />
       <recent name="dev.worldgen.lithostitched.impl.target" />
     </key>
   </component>
@@ -315,13 +309,13 @@
     <list>
       <item itemvalue="Application.neoforge - Client" />
       <item itemvalue="Application.neoforge - Server" />
-      <item itemvalue="Gradle.Switch to fabric" />
-      <item itemvalue="Gradle.Switch to neoforge" />
-      <item itemvalue="Gradle.Minecraft Client (:fabric)" />
-      <item itemvalue="Gradle.Minecraft Server (:fabric)" />
       <item itemvalue="Gradle.26.3 [runServer]" />
       <item itemvalue="Gradle.lithostitched [build]" />
       <item itemvalue="Gradle.lithostitched [clean]" />
+      <item itemvalue="Gradle.Minecraft Client (:fabric)" />
+      <item itemvalue="Gradle.Minecraft Server (:fabric)" />
+      <item itemvalue="Gradle.Switch to fabric" />
+      <item itemvalue="Gradle.Switch to neoforge" />
     </list>
     <recent_temporary>
       <list>
@@ -347,14 +341,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1754844028042</updated>
-    </task>
-    <task id="LOCAL-00018" summary="Neoforge works">
-      <option name="closed" value="true" />
-      <created>1772610194823</created>
-      <option name="number" value="00018" />
-      <option name="presentableId" value="LOCAL-00018" />
-      <option name="project" value="LOCAL" />
-      <updated>1772610194823</updated>
     </task>
     <task id="LOCAL-00019" summary="Optional load predicates again">
       <option name="closed" value="true" />
@@ -740,14 +726,21 @@
       <option name="project" value="LOCAL" />
       <updated>1794477013449</updated>
     </task>
-    <option name="localTasksCounter" value="67" />
+    <task id="LOCAL-00067" summary="HolderTarget refactoring and explansions">
+      <option name="closed" value="true" />
+      <created>1794985483381</created>
+      <option name="number" value="00067" />
+      <option name="presentableId" value="LOCAL-00067" />
+      <option name="project" value="LOCAL" />
+      <updated>1794985483381</updated>
+    </task>
+    <option name="localTasksCounter" value="68" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="1.7.10+beta3" />
     <MESSAGE value="AAAAAAAAAAAAAAAAAAAAAAAAAAA" />
     <MESSAGE value="Added AI disclosure" />
     <MESSAGE value="1.7.12, 1.7.13, 1.8.0 beta 1" />
@@ -772,7 +765,8 @@
     <MESSAGE value="Register wrap_aquifers lmao" />
     <MESSAGE value="Remove set_pool_aliases legacy validator" />
     <MESSAGE value="Density feature/processor experiments, injector biome source optimizations" />
-    <option name="LAST_COMMIT_MESSAGE" value="Density feature/processor experiments, injector biome source optimizations" />
+    <MESSAGE value="HolderTarget refactoring and explansions" />
+    <option name="LAST_COMMIT_MESSAGE" value="HolderTarget refactoring and explansions" />
   </component>
   <component name="XDebuggerManager">
     <pin-to-top-manager>

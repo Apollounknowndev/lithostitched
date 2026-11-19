@@ -3,7 +3,7 @@
   "placement": [
     {
       "type": "minecraft:random_chance",
-      "chance": 0.01
+      "chance": 0.05
     },
     {
       "type": "minecraft:in_square"

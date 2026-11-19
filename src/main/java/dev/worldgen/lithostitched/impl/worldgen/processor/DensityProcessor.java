@@ -2,6 +2,7 @@ package dev.worldgen.lithostitched.impl.worldgen.processor;
 
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;
 import dev.worldgen.lithostitched.impl.worldgen.feature.DensityFeature;
 import dev.worldgen.lithostitched.impl.worldgen.util.DensitySelector;
 import net.minecraft.core.BlockPos;
@@ -38,8 +39,8 @@ public record DensityProcessor(DensityFunction densityFunction, DensitySelector<
 	
 	private ContextMap getContextMap(BlockPos absolute, BlockPos relative) {
 		return ContextMap.builder()
-			.set(DensityFeature.ABSOLUTE_POS, absolute)
-			.set(DensityFeature.RELATIVE_POS, relative)
+			.set(AnchoredFunction.ABSOLUTE_POS, absolute)
+			.set(AnchoredFunction.RELATIVE_POS, relative)
 			.build();
 	}
 	

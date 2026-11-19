@@ -10,7 +10,7 @@ import dev.worldgen.lithostitched.api.worldgen.placementcondition.PlacementCondi
 import dev.worldgen.lithostitched.api.worldgen.processorcondition.ProcessorCondition;
 import dev.worldgen.lithostitched.impl.predicate.*;
 import dev.worldgen.lithostitched.impl.registry.LithostitchedRegistrar;
-import dev.worldgen.lithostitched.impl.worldgen.densityfunction.feature.AbsoluteAnchorFunction;import dev.worldgen.lithostitched.impl.worldgen.densityfunction.feature.RelativeAnchorFunction;import dev.worldgen.lithostitched.impl.worldgen.modifier.target.*;
+import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;import dev.worldgen.lithostitched.impl.worldgen.modifier.target.*;
 import dev.worldgen.lithostitched.api.worldgen.modifier.target.HolderTarget;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.target.biome.ClimateTarget;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.target.biome.HasFeatureTarget;
@@ -220,15 +220,15 @@ public class LithostitchedBuiltInRegistries {
 			Map.entry("internal/merged", MergedFunction.CODEC),
 			Map.entry("wrapped_marker", WrappedMarkerFunction.CODEC),
 			Map.entry("original_marker", OriginalMarkerFunction.CODEC),
-			Map.entry("fast_noise", FastNoiseFunction.CODEC),
+			Map.entry("anchored", AnchoredFunction.CODEC),
 			
+			Map.entry("atan2", Atan2Function.CODEC),
+			Map.entry("remainder", RemainderFunction.CODEC),
 			Map.entry("cos", CosFunction.CODEC),
 			Map.entry("shift", ShiftFunction.CODEC),
 			Map.entry("sin", SinFunction.CODEC),
 			
-			Map.entry("absolute_anchor", AbsoluteAnchorFunction.CODEC),
-			Map.entry("relative_anchor", RelativeAnchorFunction.CODEC),
-			
+			Map.entry("fast_noise", FastNoiseFunction.CODEC),
 			Map.entry("cellular", CellularDensityFunction.CODEC)
 		));
 		LithostitchedRegistrar.register(BuiltInRegistries.ENVIRONMENT_ATTRIBUTE, Map.ofEntries(

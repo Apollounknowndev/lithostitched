@@ -25,6 +25,14 @@ public interface LithostitchedDensityFunctions {
 		return new SinFunction(input);
 	}
 	
+	static DensityFunction atan2(DensityFunction left, DensityFunction right) {
+		return new Atan2Function(left, right);
+	}
+	
+	static DensityFunction remainder(DensityFunction left, DensityFunction right) {
+		return new RemainderFunction(left, right);
+	}
+	
 	static DensityFunction cellular2d(int gridSize, float jitter, ReturnType returnType, int salt) {
 		return new CellularDensityFunction(Optional.empty(), new GridDimensions(gridSize, 0), jitter, returnType, salt);
 	}
@@ -55,5 +63,13 @@ public interface LithostitchedDensityFunctions {
 	
 	static DensityFunction originalMarker() {
 		return new OriginalMarkerFunction();
+	}
+	
+	static DensityFunction absoluteAnchor(DensityFunction input) {
+		return new AnchoredFunction(AnchoredFunction.Anchor.ABSOLUTE, false, input);
+	}
+	
+	static DensityFunction relativeAnchor(DensityFunction input) {
+		return new AnchoredFunction(AnchoredFunction.Anchor.RELATIVE, false, input);
 	}
 }
