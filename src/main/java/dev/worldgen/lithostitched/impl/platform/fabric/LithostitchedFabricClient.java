@@ -3,7 +3,7 @@ package dev.worldgen.lithostitched.impl.platform.fabric;
 
 import com.mojang.serialization.DynamicOps;
 import dev.worldgen.lithostitched.impl.Lithostitched;
-import dev.worldgen.lithostitched.impl.duck.StructureAttributesHolder;
+import dev.worldgen.lithostitched.impl.client.LithostitchedDebugScreenEntries;import dev.worldgen.lithostitched.impl.duck.StructureAttributesHolder;
 import dev.worldgen.lithostitched.impl.network.ApplyStructureAttributesPacket;
 import dev.worldgen.lithostitched.impl.worldgen.biomeinjector.internal.InjectorBiomeSource;
 import net.fabricmc.api.ClientModInitializer;
@@ -36,20 +36,7 @@ public class LithostitchedFabricClient implements ClientModInitializer {
 			StructureAttributesHolder.from(level).incrementTicksSinceUpdated();
 		});
 		
-		DebugScreenEntries.register(Lithostitched.id("region"), (displayer, serverOrClientLevel, clientChunk, serverChunk) -> {
-			Minecraft minecraft = Minecraft.getInstance();
-			Entity entity = minecraft.getCameraEntity();
-			if (minecraft.level == null || entity == null) return;
-			BlockPos pos = entity.blockPosition();
-			
-			if (serverOrClientLevel instanceof ServerLevel serverLevel) {
-				ServerChunkCache source = serverLevel.getChunkSource();
-				if (source.getGenerator().getBiomeSource() instanceof InjectorBiomeSource injector) {
-					RandomState randomState = source.randomState();
-					SamplerContext context = SamplerContext.builder().enableCaches().build();
-					displayer.addLine(injector.getRegionLine(randomState.samplersWithContext(context), randomState.createClimateSampler(context), pos));
-				}
-			}
-		});
+		DebugScreenEntries.register(Lithostitched.id("region"), LithostitchedDebugScreenEntries.REGION);
+		DebugScreenEntries.register(Lithostitched.id("structure"), LithostitchedDebugScreenEntries.STRUCTURE);
 	}
 }//? }

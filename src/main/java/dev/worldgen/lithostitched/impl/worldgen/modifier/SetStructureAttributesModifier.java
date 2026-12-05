@@ -37,10 +37,14 @@ public record SetStructureAttributesModifier(Optional<LoadPredicate> predicate, 
                 delegating.config().setAttributes(this.attributes, this.append);
             } else {
                 if (structure instanceof Holder.Reference<Structure> reference) {
-                    DelegatingStructure delegating = new DelegatingStructure(new DelegatingConfig(Holder.direct(structure.value()), Optional.empty()));
+	                Structure original = structure.value();
+	                final DelegatingStructure delegating = new DelegatingStructure(new DelegatingConfig(Holder.direct(original), Optional.empty()));
                     delegating.config().setAttributes(this.attributes, this.append);
                     ((HolderReferenceAccessor<Structure>)structure).setValue(delegating);
-                    ((MappedRegistryAccessor<Structure>) Lithostitched.registry(registries, Registries.STRUCTURE)).getByValue().put(delegating, reference);
+                    
+					var registryAccessor = ((MappedRegistryAccessor<Structure>) Lithostitched.registry(registries, Registries.STRUCTURE));
+	                registryAccessor.getByValue().put(delegating, reference);
+	                registryAccessor.getToId().put(delegating, registryAccessor.getToId().getInt(original));
                 }
             }
         }
