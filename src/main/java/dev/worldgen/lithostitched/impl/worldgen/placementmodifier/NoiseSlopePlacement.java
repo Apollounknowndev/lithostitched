@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -30,9 +31,14 @@ public record NoiseSlopePlacement(ResourceKey<NormalNoise> noise, int slope, int
             output.accept(origin);
         }
     }
-
-    private int count(PlacementContext context, BlockPos pos) {
-        RandomState state = context.getLevel().getLevel().getChunkSource().randomState();
+	
+	@Override
+	public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+		return inputDomain;
+	}
+	
+	private int count(PlacementContext context, BlockPos pos) {
+        RandomState state = context.level().getLevel().getChunkSource().randomState();
         double value = state.getOrCreateNoise(this.noise).get(pos.getX() * this.xzScale, pos.getY() * this.yScale, pos.getZ() * this.xzScale);
         return (int) Math.ceil(value * this.slope) + this.offset;
     }

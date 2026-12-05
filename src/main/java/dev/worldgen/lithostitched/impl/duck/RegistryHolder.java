@@ -1,8 +1,8 @@
 package dev.worldgen.lithostitched.impl.duck;
 
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.HolderGetter;
 
 public interface RegistryHolder {
-    RegistryAccess getRegistries();
-    void setRegistries(RegistryAccess registries);
+	HolderGetter.Provider getRegistries();
+    void setRegistries(HolderGetter.Provider registries);
 }

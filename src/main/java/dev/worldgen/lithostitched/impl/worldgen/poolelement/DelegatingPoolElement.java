@@ -15,6 +15,8 @@ import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElementType;
 import net.minecraft.world.level.levelgen.structure.pools.StructureTemplatePool;
 import net.minecraft.world.level.levelgen.structure.templatesystem.LiquidSettings;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.JigsawBlockInfo;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplateManager;
 
 import java.util.List;
@@ -27,7 +29,7 @@ public class DelegatingPoolElement extends StructurePoolElement {
     protected final DelegatingConfig config;
 
     public DelegatingPoolElement(DelegatingConfig config) {
-        super(config.delegate().getProjection());
+        super(config.delegate().getProjection(), config.delegate().getCornerConstraint());
         this.config = config;
     }
 
@@ -43,10 +45,6 @@ public class DelegatingPoolElement extends StructurePoolElement {
         return this.config.delegate();
     }
 
-    public Optional<Integer> minDepth() {
-        return this.config.allowedDepth().map(InclusiveRange::minInclusive);
-    }
-
     public boolean prioritized() {
         return this.config.forcedCount().isPresent();
     }
@@ -57,7 +55,7 @@ public class DelegatingPoolElement extends StructurePoolElement {
     }
 
     @Override
-    public List getShuffledJigsawBlocks(StructureTemplateManager structureTemplateManager, BlockPos blockPos, Rotation rotation, RandomSource randomSource) {
+    public List<JigsawBlockInfo> getShuffledJigsawBlocks(StructureTemplateManager structureTemplateManager, BlockPos blockPos, Rotation rotation, RandomSource randomSource) {
         return this.config.delegate().getShuffledJigsawBlocks(structureTemplateManager, blockPos, rotation, randomSource);
     }
 

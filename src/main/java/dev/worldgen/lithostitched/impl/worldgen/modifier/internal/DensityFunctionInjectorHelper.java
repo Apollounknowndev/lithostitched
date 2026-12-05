@@ -19,8 +19,8 @@ public class DensityFunctionInjectorHelper {
     }
     
     private static boolean isMarker(DensityFunction df) {
-        if (df instanceof DensityFunctions.HolderHolder(Holder<DensityFunction> function)) {
-            return isMarker(function.value());
+        if (df instanceof DensityFunctions.HolderHolder holderHolder) {
+            return isMarker(holderHolder.function().value());
         }
         return df instanceof MarkerFunction;
     }

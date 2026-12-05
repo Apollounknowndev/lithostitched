@@ -17,6 +17,7 @@ import net.minecraft.world.clock.ClockManager;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.timeline.Timeline;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -35,18 +36,17 @@ public class EnvironmentAttributeSystemMixin {
 	)
 	private static void addBiomeTimelines(EnvironmentAttributeSystem.Builder builder, Level level, CallbackInfo ci) {
 		Registry<Biome> biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
-		BiomeManager biomeManager = level.getBiomeManager();
 		
 		Stream<EnvironmentAttribute<?>> attributesProvidedByBiomeTimelines = biomes.listElements().flatMap(biome ->
 			BiomeTimelineDuck.cast(biome.value()).lithostitched$getTimelines().stream().flatMap(timeline -> timeline.value().attributes().stream())
 		).distinct();
 		attributesProvidedByBiomeTimelines.forEach(attribute -> {
-			addBiomeTimelineLayerForAttribute(builder, attribute, biomes, biomeManager, level.clockManager());
+			addBiomeTimelineLayerForAttribute(builder, attribute, biomes, level, level.clockManager());
 		});
 	}
 	
 	@Unique
-	private static <Value> void addBiomeTimelineLayerForAttribute(EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Value> attribute, Registry<Biome> biomes, BiomeManager biomeManager, ClockManager clockManager) {
+	private static <Value> void addBiomeTimelineLayerForAttribute(EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Value> attribute, Registry<Biome> biomes, BiomeResolver biomeResolver, ClockManager clockManager) {
 		Map<Holder<Biome>, List<TimeBased<Value>>> trackSamplersByBiome = new HashMap<>();
 		for (Holder<Biome> biome : biomes.asHolderIdMap()) {
 			List<TimeBased<Value>> trackSamplers = new ArrayList<>();
@@ -92,7 +92,7 @@ public class EnvironmentAttributeSystemMixin {
 						return Objects.requireNonNull(resultValue);
 					}
 				} else {
-					Holder<Biome> biome = biomeManager.getNoiseBiomeAtPosition(pos.x, pos.y, pos.z);
+					Holder<Biome> biome = biomeResolver.getBiome((int) pos.x, (int) pos.y, (int) pos.z);
 					Value value = baseValue;
 					for (TimeBased<Value> trackSampler : trackSamplersByBiome.getOrDefault(biome, List.of())) {
 						value = trackSampler.applyTimeBased(value, cacheTickId);

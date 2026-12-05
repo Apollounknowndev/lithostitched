@@ -41,7 +41,7 @@ public class DelegatingStructure extends Structure {
     private boolean isValid(GenerationStub stub, GenerationContext context) {
         BlockPos pos = stub.position();
         if (
-            !context.validBiome().test(context.biomeResolver().getNoiseBiome(
+            !context.validBiome().test(context.noiseBiomeResolver().getNoiseBiome(
                 QuartPos.fromBlock(pos.getX()),
                 QuartPos.fromBlock(pos.getY()),
                 QuartPos.fromBlock(pos.getZ())

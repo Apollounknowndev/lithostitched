@@ -42,7 +42,7 @@ public interface LithostitchedFeatures {
 	}
 	
 	static Feature largeDripstone(Holder<BlockStateProvider> stateProvider, HolderSet<Block> replaceableBlocks, int floorToCeilingSearchRange, IntProvider columnRadius, FloatProvider heightScale, float maxColumnRadiusToCaveHeightRatio, FloatProvider stalactiteBluntness, FloatProvider stalagmiteBluntness, FloatProvider windSpeed, int minRadiusForWind, float minBluntnessForWind) {
-		return new LargeDripstoneFeature(stateProvider, replaceableBlocks, floorToCeilingSearchRange, columnRadius, heightScale, maxColumnRadiusToCaveHeightRatio, stalactiteBluntness, stalagmiteBluntness, windSpeed, minRadiusForWind, minBluntnessForWind);
+		return new LargeSpeleothemFeature(stateProvider, replaceableBlocks, floorToCeilingSearchRange, columnRadius, heightScale, maxColumnRadiusToCaveHeightRatio, stalactiteBluntness, stalagmiteBluntness, windSpeed, minRadiusForWind, minBluntnessForWind);
 	}
 	
 	static Feature ore(int size, List<Pair<BlockPredicate, Holder<BlockStateProvider>>> targets) {

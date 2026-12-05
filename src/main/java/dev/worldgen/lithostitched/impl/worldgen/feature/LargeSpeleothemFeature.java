@@ -9,7 +9,7 @@ import net.minecraft.core.HolderSet;
 import net.minecraft.util.valueproviders.FloatProviders;
 import net.minecraft.util.valueproviders.IntProvider;
 import net.minecraft.util.valueproviders.IntProviders;
-import dev.worldgen.lithostitched.impl.worldgen.feature.util.DripstoneUtils;
+import dev.worldgen.lithostitched.impl.worldgen.feature.util.SpeleothemUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.tags.BlockTags;
@@ -28,24 +28,24 @@ import net.minecraft.world.phys.Vec3;
 
 import java.util.Optional;
 
-public record LargeDripstoneFeature(
+public record LargeSpeleothemFeature(
     Holder<BlockStateProvider> stateProvider, HolderSet<Block> replaceableBlocks, int floorToCeilingSearchRange,
 	IntProvider columnRadius, FloatProvider heightScale, float maxColumnRadiusToCaveHeightRatio,
 	FloatProvider stalactiteBluntness, FloatProvider stalagmiteBluntness, FloatProvider windSpeed, int minRadiusForWind, float minBluntnessForWind
 ) implements Feature {
-    public static final MapCodec<LargeDripstoneFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
-        BlockStateProvider.CODEC.fieldOf("state_provider").forGetter(LargeDripstoneFeature::stateProvider),
-        LithostitchedCodecs.BLOCK_SET.fieldOf("replaceable_blocks").forGetter(LargeDripstoneFeature::replaceableBlocks),
-        Codec.intRange(1, 512).fieldOf("floor_to_ceiling_search_range").orElse(30).forGetter(LargeDripstoneFeature::floorToCeilingSearchRange),
-        IntProviders.codec(1, 60).fieldOf("column_radius").forGetter(LargeDripstoneFeature::columnRadius),
-        FloatProviders.codec(0.0F, 20.0F).fieldOf("height_scale").forGetter(LargeDripstoneFeature::heightScale),
-        Codec.floatRange(0.1F, 1.0F).fieldOf("max_column_radius_to_cave_height_ratio").forGetter(LargeDripstoneFeature::maxColumnRadiusToCaveHeightRatio),
-        FloatProviders.codec(0.1F, 10.0F).fieldOf("stalactite_bluntness").forGetter(LargeDripstoneFeature::stalactiteBluntness),
-        FloatProviders.codec(0.1F, 10.0F).fieldOf("stalagmite_bluntness").forGetter(LargeDripstoneFeature::stalagmiteBluntness),
-        FloatProviders.codec(0.0F, 2.0F).fieldOf("wind_speed").forGetter(LargeDripstoneFeature::windSpeed),
-        Codec.intRange(0, 100).fieldOf("min_radius_for_wind").forGetter(LargeDripstoneFeature::minRadiusForWind),
-        Codec.floatRange(0.0F, 5.0F).fieldOf("min_bluntness_for_wind").forGetter(LargeDripstoneFeature::minBluntnessForWind)
-    ).apply(instance, LargeDripstoneFeature::new));
+    public static final MapCodec<LargeSpeleothemFeature> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
+        BlockStateProvider.CODEC.fieldOf("state_provider").forGetter(LargeSpeleothemFeature::stateProvider),
+        LithostitchedCodecs.BLOCK_SET.fieldOf("replaceable_blocks").forGetter(LargeSpeleothemFeature::replaceableBlocks),
+        Codec.intRange(1, 512).optionalFieldOf("floor_to_ceiling_search_range", 30).forGetter(LargeSpeleothemFeature::floorToCeilingSearchRange),
+        IntProviders.codec(1, 16).fieldOf("column_radius").forGetter(LargeSpeleothemFeature::columnRadius),
+        FloatProviders.codec(0, 20).fieldOf("height_scale").forGetter(LargeSpeleothemFeature::heightScale),
+        Codec.floatRange(0.1F, 1).fieldOf("max_column_radius_to_cave_height_ratio").forGetter(LargeSpeleothemFeature::maxColumnRadiusToCaveHeightRatio),
+        FloatProviders.codec(0.1F, 10).fieldOf("stalactite_bluntness").forGetter(LargeSpeleothemFeature::stalactiteBluntness),
+        FloatProviders.codec(0.1F, 10).fieldOf("stalagmite_bluntness").forGetter(LargeSpeleothemFeature::stalagmiteBluntness),
+        FloatProviders.codec(0, 2).fieldOf("wind_speed").forGetter(LargeSpeleothemFeature::windSpeed),
+        Codec.intRange(0, 100).fieldOf("min_radius_for_wind").forGetter(LargeSpeleothemFeature::minRadiusForWind),
+        Codec.floatRange(0, 5).fieldOf("min_bluntness_for_wind").forGetter(LargeSpeleothemFeature::minBluntnessForWind)
+    ).apply(instance, LargeSpeleothemFeature::new));
     
     @Override
     public MapCodec<? extends Feature> codec() {
@@ -54,10 +54,10 @@ public record LargeDripstoneFeature(
     
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator generator, RandomSource random, BlockPos origin) {
-        if (!DripstoneUtils.isEmptyOrWater(level, origin)) {
+        if (!SpeleothemUtils.isEmptyOrWater(level, origin)) {
             return false;
         } else {
-            Optional<Column> column = Column.scan(level, origin, this.floorToCeilingSearchRange(), DripstoneUtils::isEmptyOrWater, state -> DripstoneUtils.isReplaceableOrLava(state, this.replaceableBlocks()));
+            Optional<Column> column = Column.scan(level, origin, this.floorToCeilingSearchRange(), SpeleothemUtils::isEmptyOrWater, state -> SpeleothemUtils.isReplaceableOrLava(state, this.replaceableBlocks()));
             if (column.isPresent() && column.get() instanceof Column.Range range) {
                 if (range.height() < 4) {
                     return false;
@@ -66,7 +66,7 @@ public record LargeDripstoneFeature(
                     int maxInclusive = this.columnRadius().maxInclusive();
                     
                     int unclampedRadius = (int) (range.height() * this.maxColumnRadiusToCaveHeightRatio());
-                    int maxRadius = Mth.clamp(unclampedRadius, minInclusive, maxInclusive);
+                    int maxRadius = Math.clamp(unclampedRadius, minInclusive, maxInclusive);
 
                     int radius = Mth.randomBetweenInclusive(random, minInclusive, maxRadius);
 
@@ -125,10 +125,10 @@ public record LargeDripstoneFeature(
         }
 
         private int getHeight() {
-            return this.getHeightAtRadius(0.0F);
+            return this.getHeightAtRadius(0);
         }
         
-        private boolean moveBackUntilBaseIsInsideStoneAndShrinkRadiusIfNecessary(final WorldGenLevel level, final LargeDripstoneFeature.WindOffsetter wind) {
+        private boolean moveBackUntilBaseIsInsideStoneAndShrinkRadiusIfNecessary(final WorldGenLevel level, final LargeSpeleothemFeature.WindOffsetter wind) {
             while (this.radius > 1) {
                 BlockPos.MutableBlockPos newRoot = this.root.mutable();
                 int maxTries = Math.min(10, this.getHeight());
@@ -138,7 +138,7 @@ public record LargeDripstoneFeature(
                         return false;
                     }
                     
-                    if (DripstoneUtils.isCircleMostlyEmbeddedInStone(level, wind.offset(newRoot), this.radius)) {
+                    if (SpeleothemUtils.isCircleMostlyEmbeddedInStone(level, wind.offset(newRoot), this.radius)) {
                         this.root = newRoot;
                         return true;
                     }
@@ -153,7 +153,7 @@ public record LargeDripstoneFeature(
         }
 
         private int getHeightAtRadius(float checkRadius) {
-            return (int)DripstoneUtils.getDripstoneHeight(checkRadius, this.radius, this.scale, this.bluntness);
+            return (int) SpeleothemUtils.getDripstoneHeight(checkRadius, this.radius, this.scale, this.bluntness);
         }
 
         void placeBlocks(WorldGenLevel level, RandomSource random, WindOffsetter windOffsetter) {
@@ -166,7 +166,7 @@ public record LargeDripstoneFeature(
                         int height = this.getHeightAtRadius(rootDistance);
                         if (height > 0) {
                             if (random.nextFloat() < 0.2) {
-                                height = (int)(height * Mth.randomBetween(random, 0.8F, 1.0F));
+                                height = (int)(height * Mth.randomBetween(random, 0.8F, 1));
                             }
 
                             BlockPos.MutableBlockPos pos = this.root.offset(x, 0, z).mutable();
@@ -175,7 +175,7 @@ public record LargeDripstoneFeature(
 
                             for (int i = 0; i < height && pos.getY() < maxY; i++) {
                                 BlockPos dripstonePos = windOffsetter.offset(pos);
-                                if (DripstoneUtils.isEmptyOrWaterOrLava(level, dripstonePos)) {
+                                if (SpeleothemUtils.isEmptyOrWaterOrLava(level, dripstonePos)) {
                                     placedBlock = true;
                                     level.setBlock(dripstonePos, this.stateProvider.getState(level, random, dripstonePos), 2);
                                 } else if (placedBlock && level.getBlockState(dripstonePos).is(BlockTags.BASE_STONE_OVERWORLD)) {
@@ -190,7 +190,7 @@ public record LargeDripstoneFeature(
             }
         }
 
-        boolean isSuitableForWind(LargeDripstoneFeature config) {
+        boolean isSuitableForWind(LargeSpeleothemFeature config) {
             return this.radius >= config.minRadiusForWind() && this.bluntness >= (double)config.minBluntnessForWind();
         }
     }
@@ -202,7 +202,7 @@ public record LargeDripstoneFeature(
         WindOffsetter(int y, RandomSource random, FloatProvider windSpeedRange) {
             this.originY = y;
             float speed = windSpeedRange.sample(random);
-            float direction = Mth.randomBetween(random, 0.0F, (float) Math.PI);
+            float direction = Mth.randomBetween(random, 0, (float) Math.PI);
             this.windSpeed = new Vec3(Mth.cos(direction) * speed, 0.0, Mth.sin(direction) * speed);
         }
 

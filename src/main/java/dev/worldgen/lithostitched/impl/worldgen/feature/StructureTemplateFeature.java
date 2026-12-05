@@ -33,7 +33,7 @@ public record StructureTemplateFeature(WeightedList<Identifier> template, Holder
     @Override
     public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
         StructureTemplateManager templateManager = level.getLevel().getServer().getStructureTemplateManager();
-        StructureTemplate template = templateManager.getOrCreate(this.template().getRandomOrThrow(random));
+        StructureTemplate template = templateManager.getOrEmpty(this.template().getRandomOrThrow(random));
         Rotation rotation = this.rotation().orElse(Rotation.getRandom(random));
         
         StructurePlaceSettings settings = new StructurePlaceSettings().setRotation(rotation).setLiquidSettings(this.liquidSettings()).setRandom(random);

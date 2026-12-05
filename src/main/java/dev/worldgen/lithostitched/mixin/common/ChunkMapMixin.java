@@ -9,13 +9,13 @@ import dev.worldgen.lithostitched.impl.worldgen.modifier.internal.ModifierManage
 import dev.worldgen.lithostitched.impl.worldgen.modifier.WrapAquifersModifier;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.WrapNoiseRouterModifier;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.level.levelgen.Aquifer;
-import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.NoiseRouter;
-import net.minecraft.world.level.levelgen.RandomState;
+import net.minecraft.world.level.LevelHeightAccessor;
+import net.minecraft.world.level.chunk.ChunkGenerator;
+import net.minecraft.world.level.levelgen.*;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -33,15 +33,19 @@ public class ChunkMapMixin {
         method = "<init>",
         at = @At(
             value = "INVOKE",
-            target = "Lnet/minecraft/world/level/levelgen/RandomState;create(Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/levelgen/NoiseGeneratorSettings;)Lnet/minecraft/world/level/levelgen/RandomState;"
+            target = "Lnet/minecraft/world/level/levelgen/RandomState;createForGenerator(Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/chunk/ChunkGenerator;Lnet/minecraft/world/level/LevelHeightAccessor;)Lnet/minecraft/world/level/levelgen/RandomState;"
         )
     )
-    private RandomState wrapNoiseRouter(HolderGetter<NormalNoise> noises, long seed, NoiseGeneratorSettings settings, Operation<RandomState> init, ServerLevel level, @Local(name = "registryAccess") RegistryAccess registryAccess) {
-        NoiseGeneratorSettingsAccessor accessor = ((NoiseGeneratorSettingsAccessor)(Object) settings);
+    private RandomState wrapNoiseRouter(HolderGetter<NormalNoise> noises, long seed, ChunkGenerator generator, LevelHeightAccessor heightAccessor, Operation<RandomState> operation, @Local(name = "level") ServerLevel level) {
+        var randomState = operation.call(noises, seed, generator, heightAccessor);
+		
+		if (!(generator instanceof NoiseBasedChunkGenerator noiseBased)) return randomState;
+	    NoiseGeneratorSettings settings = noiseBased.generatorSettings().value();
+		NoiseGeneratorSettingsAccessor accessor = ((NoiseGeneratorSettingsAccessor)(Object) settings);
         
         NoiseRouter router = settings.noiseRouter();
         List<WrapNoiseRouterModifier> routerModifiers = ModifierManager
-            .getModifiersOfType(registryAccess, WrapNoiseRouterModifier.CODEC)
+            .getModifiersOfType(level.registryAccess(), WrapNoiseRouterModifier.CODEC)
             .stream()
             .map(Map.Entry::getValue)
             .filter(modifier -> level.dimension().equals(modifier.dimension()))
@@ -62,7 +66,7 @@ public class ChunkMapMixin {
         Aquifer.Config aquifers = settings.aquifers().orElse(null);
         if (aquifers != null) {
             List<WrapAquifersModifier> aquiferModifiers = ModifierManager
-                .getModifiersOfType(registryAccess, WrapAquifersModifier.CODEC)
+                .getModifiersOfType(level.registryAccess(), WrapAquifersModifier.CODEC)
                 .stream()
                 .map(Map.Entry::getValue)
                 .filter(modifier -> level.dimension().equals(modifier.dimension()))
@@ -80,6 +84,6 @@ public class ChunkMapMixin {
             }
         }
 
-        return init.call(noises, seed, settings);
+        return randomState;
     }
 }

@@ -2,6 +2,8 @@ package dev.worldgen.lithostitched.impl.worldgen.modifier.template;
 
 import dev.worldgen.lithostitched.impl.Lithostitched;
 import dev.worldgen.lithostitched.api.registry.LithostitchedRegistries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -30,13 +32,13 @@ public interface TemplateLists {
         return ResourceKey.create(LithostitchedRegistries.TEMPLATE_LIST, Lithostitched.id("woodland_mansion/" + MANSION_FLOORS.get(floor) + name));
     }
 
-    static Identifier getRandom(RegistryAccess registries, ResourceKey<TemplateList> key, RandomSource random) {
-        Optional<TemplateList> value = registries.lookupOrThrow(LithostitchedRegistries.TEMPLATE_LIST).getOptional(key);
+    static Identifier getRandom(HolderGetter.Provider registries, ResourceKey<TemplateList> key, RandomSource random) {
+        Optional<Holder.Reference<TemplateList>> value = registries.lookupOrThrow(LithostitchedRegistries.TEMPLATE_LIST).get(key);
         if (value.isEmpty()) {
             Lithostitched.LOGGER.error("Couldn't find template list {}. This should never happen, report to Lithostitched!", key.identifier());
             return Identifier.withDefaultNamespace("empty");
         }
-        return value.get().getRandom(random);
+        return value.get().value().getRandom(random);
     }
 
     interface Mansion {

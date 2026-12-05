@@ -10,7 +10,8 @@ import dev.worldgen.lithostitched.api.worldgen.placementcondition.PlacementCondi
 import dev.worldgen.lithostitched.api.worldgen.processorcondition.ProcessorCondition;
 import dev.worldgen.lithostitched.impl.predicate.*;
 import dev.worldgen.lithostitched.impl.registry.LithostitchedRegistrar;
-import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;import dev.worldgen.lithostitched.impl.worldgen.modifier.target.*;
+import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;
+import dev.worldgen.lithostitched.impl.worldgen.modifier.target.*;
 import dev.worldgen.lithostitched.api.worldgen.modifier.target.HolderTarget;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.target.biome.ClimateTarget;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.target.biome.HasFeatureTarget;
@@ -31,7 +32,8 @@ import dev.worldgen.lithostitched.impl.worldgen.fastnoise.PerlinNoiseType;
 import dev.worldgen.lithostitched.impl.worldgen.fastnoise.SimplexNoiseType;
 import dev.worldgen.lithostitched.impl.worldgen.feature.*;
 import dev.worldgen.lithostitched.impl.worldgen.modifier.*;
-import dev.worldgen.lithostitched.impl.worldgen.modifier.target.structure.FromBiomeTarget;import dev.worldgen.lithostitched.impl.worldgen.placementcondition.*;
+import dev.worldgen.lithostitched.impl.worldgen.modifier.target.structure.FromBiomeTarget;
+import dev.worldgen.lithostitched.impl.worldgen.placementcondition.*;
 import dev.worldgen.lithostitched.impl.worldgen.processor.*;
 import dev.worldgen.lithostitched.impl.worldgen.processor.condition.*;
 import dev.worldgen.lithostitched.impl.worldgen.material.condition.*;
@@ -45,7 +47,8 @@ import dev.worldgen.lithostitched.impl.worldgen.placementmodifier.ConditionPlace
 import dev.worldgen.lithostitched.impl.worldgen.placementmodifier.NoiseSlopePlacement;
 import dev.worldgen.lithostitched.impl.worldgen.poolalias.RandomEntries;
 import dev.worldgen.lithostitched.impl.worldgen.poolelement.DelegatingPoolElement;
-import dev.worldgen.lithostitched.impl.worldgen.stateprovider.PassthroughProvider;import dev.worldgen.lithostitched.impl.worldgen.stateprovider.WeightedProvider;
+import dev.worldgen.lithostitched.impl.worldgen.stateprovider.PassthroughProvider;
+import dev.worldgen.lithostitched.impl.worldgen.stateprovider.WeightedProvider;
 import dev.worldgen.lithostitched.impl.worldgen.structure.AlternateJigsawStructure;
 import dev.worldgen.lithostitched.impl.worldgen.structure.DelegatingStructure;
 
@@ -238,7 +241,7 @@ public class LithostitchedBuiltInRegistries {
 			Map.entry("composite", CompositeFeature.CODEC),
 			Map.entry("density", DensityFeature.CODEC),
 			Map.entry("dungeon", DungeonFeature.CODEC),
-			Map.entry("large_dripstone", LargeDripstoneFeature.CODEC),
+			Map.entry("large_speleothem", LargeSpeleothemFeature.CODEC),
 			Map.entry("ore", OreFeature.CODEC),
 			Map.entry("placed", SimplePlacedFeature.CODEC),
 			Map.entry("select", SelectFeature.CODEC),

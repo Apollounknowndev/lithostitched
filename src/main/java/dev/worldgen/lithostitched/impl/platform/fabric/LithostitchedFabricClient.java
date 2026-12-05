@@ -10,10 +10,10 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.core.BlockPos;
-import net.minecraft.nbt.NbtOps;
+import net.minecraft.core.Registry;import net.minecraft.nbt.NbtOps;
 import net.minecraft.nbt.Tag;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
@@ -36,7 +36,16 @@ public class LithostitchedFabricClient implements ClientModInitializer {
 			StructureAttributesHolder.from(level).incrementTicksSinceUpdated();
 		});
 		
-		DebugScreenEntries.register(Lithostitched.id("region"), LithostitchedDebugScreenEntries.REGION);
-		DebugScreenEntries.register(Lithostitched.id("structure"), LithostitchedDebugScreenEntries.STRUCTURE);
+		Registry.register(
+			BuiltInClientRegistries.DEBUG_SCREEN_ENTRY,
+			Lithostitched.id("region"),
+			LithostitchedDebugScreenEntries.REGION
+		);
+		
+		Registry.register(
+			BuiltInClientRegistries.DEBUG_SCREEN_ENTRY,
+			Lithostitched.id("structure"),
+			LithostitchedDebugScreenEntries.STRUCTURE
+		);
 	}
 }//? }

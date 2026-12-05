@@ -25,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.lang.reflect.*;
 import java.util.*;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -158,21 +159,21 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 	}
 	
 	@Override
-	public BiomeResolver createResolverForChunk(Sampler sampler, int minQuartX, int minQuartY, int minQuartZ, int quartSizeX, int quartSizeY, int quartSizeZ) {
-		BiomeResolver baseResolver = this.directDelegate.createResolverForChunk(sampler, minQuartX, minQuartY, minQuartZ, quartSizeX, quartSizeY, quartSizeZ);
+	public NoiseBiomeResolver createResolverForChunk(Sampler sampler, int minQuartX, int minQuartY, int minQuartZ, int quartSizeX, int quartSizeY, int quartSizeZ) {
+		NoiseBiomeResolver baseResolver = this.directDelegate.createResolverForChunk(sampler, minQuartX, minQuartY, minQuartZ, quartSizeX, quartSizeY, quartSizeZ);
 		DensitySamplerSet samplers = this.randomState.samplersWithContext(SamplerContext.builder().enableCaches().build());
 		DensityVolume volume = new DensityVolume(quartSizeX, quartSizeY, quartSizeZ, QuartPos.toBlock(minQuartX), QuartPos.toBlock(minQuartY), QuartPos.toBlock(minQuartZ), 4, 4, 4);
 		return (quartX, quartY, quartZ) -> this.getNoiseBiome(quartX, quartY, quartZ, baseResolver, sampler, getDensitiesInChunk(samplers, volume));
 	}
 	
 	@Override
-	public BiomeResolver createResolver(Sampler sampler) {
-		BiomeResolver baseResolver = this.directDelegate.createResolver(sampler);
+	public NoiseBiomeResolver createResolver(Sampler sampler) {
+		NoiseBiomeResolver baseResolver = this.directDelegate.createResolver(sampler);
 		DensitySamplerSet samplers = this.randomState.samplersWithContext(SamplerContext.builder().enableCaches().build());
 		return (x, y, z) -> this.getNoiseBiome(x, y, z, baseResolver, sampler, getDensitiesInChunk(samplers, null));
 	}
 	
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, BiomeResolver baseResolver, Sampler climate, Map<DensityFunction, DensityGetter> densityGetters) {
+	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, NoiseBiomeResolver baseResolver, Sampler climate, Map<DensityFunction, DensityGetter> densityGetters) {
 		if (this.injectorsByType.isEmpty()) {
 			return baseResolver.getNoiseBiome(quartX, quartY, quartZ);
 		}
@@ -249,8 +250,8 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 	}
 	
 	@Override
-	public void addDebugInfo(List<String> lines, BlockPos pos, Sampler sampler) {
-		this.directDelegate.addDebugInfo(lines, pos, sampler);
+	public void addDebugInfo(final BiConsumer<String, String> addFact, final BlockPos feetPos, final Climate.Sampler sampler) {
+		this.directDelegate.addDebugInfo(addFact, feetPos, sampler);
 	}
 	
 	public String getRegionLine(DensitySamplerSet samplers, Sampler climate, BlockPos pos) {
