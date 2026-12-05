@@ -225,7 +225,7 @@
       <recent name="dev.worldgen.lithostitched.impl.target" />
     </key>
   </component>
-  <component name="RunManager" selected="Gradle.lithostitched [build]">
+  <component name="RunManager" selected="Gradle.Minecraft Client (:fabric)">
     <configuration default="true" type="lua.app" factoryName="Lua Application">
       <option name="program" value="lua.exe" />
       <option name="file" value="" />
