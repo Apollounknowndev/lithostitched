@@ -5,7 +5,7 @@ mod.group = "dev.worldgen.lithostitched"
 mod.url = "https://modrinth.com/project/lithostitched"
 mod.sources = "https://github.com/Apollounknowndev/lithostitched"
 mod.description = "An expansive library mod with new configurability and compatibility enhancements for worldgen"
-mod.version = "2.0.999"
+mod.version = "2.0.7"
 
 deps.fabric_loader = "0.19.5"
 loomx.loom_version = "1.17-SNAPSHOT"
