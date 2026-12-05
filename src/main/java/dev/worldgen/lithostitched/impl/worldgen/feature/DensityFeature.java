@@ -4,15 +4,12 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
-import dev.worldgen.lithostitched.impl.Lithostitched;
 import dev.worldgen.lithostitched.impl.worldgen.densityfunction.AnchoredFunction;
 import dev.worldgen.lithostitched.impl.worldgen.util.DensitySelector;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.context.ContextKey;
-import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -53,7 +50,7 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction shapingFuncti
 		DensitySampler materialSampler = level.getLevel().getChunkSource().randomState().getSampler(this.materialFunction);
 		SamplerContext context = SamplerContext.builder()
 			.enableCaches()
-			.setUserFields(getContextMap(bottomCorner))
+			.setUserFields(AnchoredFunction.buildContext(bottomCorner, this.min, random))
 			.build();
 		
 		int sizeX = this.max.getX() - this.min.getX();
@@ -85,12 +82,5 @@ public record DensityFeature(Vec3i min, Vec3i max, DensityFunction shapingFuncti
 		}
 		
 		return true;
-	}
-	
-	private ContextMap getContextMap(BlockPos bottomCorner) {
-		return ContextMap.builder()
-			.set(AnchoredFunction.ABSOLUTE_POS, bottomCorner)
-			.set(AnchoredFunction.RELATIVE_POS, this.min)
-			.build();
 	}
 }

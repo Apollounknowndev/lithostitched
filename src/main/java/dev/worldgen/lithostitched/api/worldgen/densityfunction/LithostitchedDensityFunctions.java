@@ -9,6 +9,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.util.InclusiveRange;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
 import net.minecraft.world.level.levelgen.densityfunction.DensityFunctions;
+import net.minecraft.world.level.levelgen.densityfunction.DistanceMetric;
 
 import java.util.Optional;
 
@@ -33,20 +34,20 @@ public interface LithostitchedDensityFunctions {
 		return new RemainderFunction(left, right);
 	}
 	
-	static DensityFunction cellular2d(int gridSize, float jitter, ReturnType returnType, int salt) {
-		return new CellularDensityFunction(Optional.empty(), new GridDimensions(gridSize, 0), jitter, returnType, salt);
+	static DensityFunction cellular2d(int gridSize, DistanceMetric metric, float jitter, ReturnType returnType, int salt) {
+		return new CellularDensityFunction(Optional.empty(), new GridDimensions(gridSize, 0), metric, jitter, returnType, salt);
 	}
 	
-	static DensityFunction cellular2d(DensityFunction condition, float minValue, float maxValue, float fallback, int gridSize, float jitter, ReturnType returnType, int salt) {
-		return new CellularDensityFunction(Optional.of(new CellularDensityFunction.CellCondition(condition, new InclusiveRange<>(minValue, maxValue), fallback)), new GridDimensions(gridSize, 0), jitter, returnType, salt);
+	static DensityFunction cellular2d(DensityFunction condition, float minValue, float maxValue, float fallback, int gridSize, DistanceMetric metric, float jitter, ReturnType returnType, int salt) {
+		return new CellularDensityFunction(Optional.of(new CellularDensityFunction.CellCondition(condition, new InclusiveRange<>(minValue, maxValue), fallback)), new GridDimensions(gridSize, 0), metric, jitter, returnType, salt);
 	}
 	
-	static DensityFunction cellular3d(int gridSizeXZ, int gridSizeY, float jitter, ReturnType returnType, int salt) {
-		return new CellularDensityFunction(Optional.empty(), new GridDimensions(gridSizeXZ, gridSizeY), jitter, returnType, salt);
+	static DensityFunction cellular3d(int gridSizeXZ, int gridSizeY, DistanceMetric metric, float jitter, ReturnType returnType, int salt) {
+		return new CellularDensityFunction(Optional.empty(), new GridDimensions(gridSizeXZ, gridSizeY), metric, jitter, returnType, salt);
 	}
 	
-	static DensityFunction cellular3d(DensityFunction condition, float minValue, float maxValue, float fallback, int gridSizeXZ, int gridSizeY, float jitter, ReturnType returnType, int salt) {
-		return new CellularDensityFunction(Optional.of(new CellularDensityFunction.CellCondition(condition, new InclusiveRange<>(minValue, maxValue), fallback)), new GridDimensions(gridSizeXZ, gridSizeY), jitter, returnType, salt);
+	static DensityFunction cellular3d(DensityFunction condition, float minValue, float maxValue, float fallback, int gridSizeXZ, int gridSizeY, DistanceMetric metric, float jitter, ReturnType returnType, int salt) {
+		return new CellularDensityFunction(Optional.of(new CellularDensityFunction.CellCondition(condition, new InclusiveRange<>(minValue, maxValue), fallback)), new GridDimensions(gridSizeXZ, gridSizeY), metric, jitter, returnType, salt);
 	}
 	
 	static DensityFunction fastNoise(Holder<FastNoiseConfig> config, double xzScale, double yScale) {

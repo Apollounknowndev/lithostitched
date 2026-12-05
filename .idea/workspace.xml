@@ -4,18 +4,16 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="fe28feff-e22b-494a-ae5d-d85e05a48c48" name="Changes" comment="HolderTarget refactoring and explansions">
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/Atan2Function.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/RemainderFunction.java" afterDir="false" />
+    <list default="true" id="fe28feff-e22b-494a-ae5d-d85e05a48c48" name="Changes" comment="More density feature tech">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/registry/LithostitchedBuiltInRegistries.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/registry/LithostitchedBuiltInRegistries.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/densityfunction/LithostitchedDensityFunctions.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/api/worldgen/densityfunction/LithostitchedDensityFunctions.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/feature/AbsoluteAnchorFunction.java" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/feature/RelativeAnchorFunction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/AnchoredFunction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/biomeinjector/internal/InjectorBiomeSource.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/biomeinjector/internal/InjectorBiomeSource.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/AnchoredFunction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/AnchoredFunction.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/CellularDensityFunction.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/densityfunction/CellularDensityFunction.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/DensityFeature.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/DensityFeature.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/util/DripstoneUtils.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/feature/util/DripstoneUtils.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/processor/DensityProcessor.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/dev/worldgen/lithostitched/impl/worldgen/processor/DensityProcessor.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/feature/density.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/feature/density.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/placed_feature/density.json" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/overlay.debug_suite/data/test/worldgen/placed_feature/density.json" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -309,13 +307,13 @@
     <list>
       <item itemvalue="Application.neoforge - Client" />
       <item itemvalue="Application.neoforge - Server" />
+      <item itemvalue="Gradle.Switch to fabric" />
+      <item itemvalue="Gradle.Switch to neoforge" />
+      <item itemvalue="Gradle.Minecraft Client (:fabric)" />
+      <item itemvalue="Gradle.Minecraft Server (:fabric)" />
       <item itemvalue="Gradle.26.3 [runServer]" />
       <item itemvalue="Gradle.lithostitched [build]" />
       <item itemvalue="Gradle.lithostitched [clean]" />
-      <item itemvalue="Gradle.Minecraft Client (:fabric)" />
-      <item itemvalue="Gradle.Minecraft Server (:fabric)" />
-      <item itemvalue="Gradle.Switch to fabric" />
-      <item itemvalue="Gradle.Switch to neoforge" />
     </list>
     <recent_temporary>
       <list>
@@ -328,8 +326,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.136" />
-        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.136" />
+        <option value="bundled-jdk-30f59d01ecdd-37e91769500f-intellij.indexing.shared.core-IU-261.27258.169" />
+        <option value="bundled-js-predefined-d6986cc7102b-31caf2ab9e3c-JavaScript-IU-261.27258.169" />
       </set>
     </attachedChunks>
   </component>
@@ -341,14 +339,6 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1754844028042</updated>
-    </task>
-    <task id="LOCAL-00019" summary="Optional load predicates again">
-      <option name="closed" value="true" />
-      <created>1772671038825</created>
-      <option name="number" value="00019" />
-      <option name="presentableId" value="LOCAL-00019" />
-      <option name="project" value="LOCAL" />
-      <updated>1772671038825</updated>
     </task>
     <task id="LOCAL-00020" summary="Optional load predicates again">
       <option name="closed" value="true" />
@@ -734,14 +724,21 @@
       <option name="project" value="LOCAL" />
       <updated>1794985483381</updated>
     </task>
-    <option name="localTasksCounter" value="68" />
+    <task id="LOCAL-00068" summary="More density feature tech">
+      <option name="closed" value="true" />
+      <created>1795070583756</created>
+      <option name="number" value="00068" />
+      <option name="presentableId" value="LOCAL-00068" />
+      <option name="project" value="LOCAL" />
+      <updated>1795070583757</updated>
+    </task>
+    <option name="localTasksCounter" value="69" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="AAAAAAAAAAAAAAAAAAAAAAAAAAA" />
     <MESSAGE value="Added AI disclosure" />
     <MESSAGE value="1.7.12, 1.7.13, 1.8.0 beta 1" />
     <MESSAGE value="Remove version-based codec" />
@@ -766,7 +763,8 @@
     <MESSAGE value="Remove set_pool_aliases legacy validator" />
     <MESSAGE value="Density feature/processor experiments, injector biome source optimizations" />
     <MESSAGE value="HolderTarget refactoring and explansions" />
-    <option name="LAST_COMMIT_MESSAGE" value="HolderTarget refactoring and explansions" />
+    <MESSAGE value="More density feature tech" />
+    <option name="LAST_COMMIT_MESSAGE" value="More density feature tech" />
   </component>
   <component name="XDebuggerManager">
     <pin-to-top-manager>

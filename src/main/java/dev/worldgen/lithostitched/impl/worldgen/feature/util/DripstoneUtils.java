@@ -10,30 +10,30 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class DripstoneUtils {
-    public static double getDripstoneHeight(double $$0, double $$1, double $$2, double $$3) {
-        if ($$0 < $$3) {
-            $$0 = $$3;
+    public static double getDripstoneHeight(double xzDistanceFromCenter, double speleothemRadius, double scale, double bluntness) {
+        if (xzDistanceFromCenter < bluntness) {
+            xzDistanceFromCenter = bluntness;
         }
 
-        double $$5 = $$0 / $$1 * 0.384;
-        double $$6 = 0.75 * Math.pow($$5, 1.3333333333333333);
-        double $$7 = Math.pow($$5, 0.6666666666666666);
-        double $$8 = 0.3333333333333333 * Math.log($$5);
-        double $$9 = $$2 * ($$6 - $$7 - $$8);
-        $$9 = Math.max($$9, 0.0);
-        return $$9 / 0.384 * $$1;
+        double cutoff = xzDistanceFromCenter / speleothemRadius * 0.384;
+        double r = 0.75 * Math.pow(cutoff, 1.3333333333333333);
+        double part1 = Math.pow(cutoff, 0.6666666666666666);
+        double part2 = 0.3333333333333333 * Math.log(cutoff);
+        double part3 = scale * (r - part1 - part2);
+        part3 = Math.max(part3, 0.0);
+        return part3 / 0.384 * speleothemRadius;
     }
 
-    public static boolean isCircleMostlyEmbeddedInStone(WorldGenLevel $$0, BlockPos $$1, int $$2) {
-        if (isEmptyOrWaterOrLava($$0, $$1)) {
+    public static boolean isCircleMostlyEmbeddedInStone(WorldGenLevel level, BlockPos center, int xzRadius) {
+        if (isEmptyOrWaterOrLava(level, center)) {
             return false;
         } else {
-            float $$4 = 6.0F / (float)$$2;
+            float angleIncrement = 6.0F / (float)xzRadius;
 
-            for (float $$5 = 0.0F; $$5 < (float) (Math.PI * 2); $$5 += $$4) {
-                int $$6 = (int)(Mth.cos($$5) * (float)$$2);
-                int $$7 = (int)(Mth.sin($$5) * (float)$$2);
-                if (isEmptyOrWaterOrLava($$0, $$1.offset($$6, 0, $$7))) {
+            for (float angle = 0.0F; angle < (float) (Math.PI * 2); angle += angleIncrement) {
+                int dx = (int)(Mth.cos(angle) * (float)xzRadius);
+                int dz = (int)(Mth.sin(angle) * (float)xzRadius);
+                if (isEmptyOrWaterOrLava(level, center.offset(dx, 0, dz))) {
                     return false;
                 }
             }
@@ -42,12 +42,12 @@ public class DripstoneUtils {
         }
     }
 
-    public static boolean isEmptyOrWater(LevelAccessor $$0, BlockPos $$1) {
-        return $$0.isStateAtPosition($$1, DripstoneUtils::isEmptyOrWater);
+    public static boolean isEmptyOrWater(LevelAccessor level, BlockPos pos) {
+        return level.isStateAtPosition(pos, DripstoneUtils::isEmptyOrWater);
     }
 
-    public static boolean isEmptyOrWaterOrLava(LevelAccessor $$0, BlockPos $$1) {
-        return $$0.isStateAtPosition($$1, DripstoneUtils::isEmptyOrWaterOrLava);
+    public static boolean isEmptyOrWaterOrLava(LevelAccessor level, BlockPos pos) {
+        return level.isStateAtPosition(pos, DripstoneUtils::isEmptyOrWaterOrLava);
     }
 
     public static boolean isReplaceableOrLava(BlockState state, HolderSet<Block> replaceable) {

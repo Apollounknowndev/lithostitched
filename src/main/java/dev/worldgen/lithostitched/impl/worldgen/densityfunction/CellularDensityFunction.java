@@ -7,17 +7,20 @@ import dev.worldgen.lithostitched.api.worldgen.densityfunction.cellular.ReturnTy
 import dev.worldgen.lithostitched.impl.LithostitchedInternalHooks;
 import dev.worldgen.lithostitched.impl.LithostitchedCodecs;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.*;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.util.InclusiveRange;
+import net.minecraft.util.Interval;
 import net.minecraft.world.level.levelgen.densityfunction.*;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
 
 import java.util.Optional;
 
-public record CellularDensityFunction(Optional<CellCondition> condition, GridDimensions gridDimensions, float jitter, ReturnType returnType, int salt) implements DensityFunction {
+public record CellularDensityFunction(Optional<CellCondition> condition, GridDimensions gridDimensions, DistanceMetric metric, float jitter, ReturnType returnType, int salt) implements DensityFunction {
 	public static final MapCodec<CellularDensityFunction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 		CellCondition.CODEC.optionalFieldOf("condition").forGetter(CellularDensityFunction::condition),
 		GridDimensions.CODEC.fieldOf("grid_dimensions").forGetter(CellularDensityFunction::gridDimensions),
+		DistanceMetric.CODEC.optionalFieldOf("metric", DistanceMetric.EUCLIDEAN).forGetter(CellularDensityFunction::metric),
 		Codec.floatRange(0f, 1f).fieldOf("jitter").forGetter(CellularDensityFunction::jitter),
 		ReturnType.CODEC.fieldOf("return_type").forGetter(CellularDensityFunction::returnType),
 		Codec.INT.fieldOf("salt").forGetter(CellularDensityFunction::salt)
@@ -33,6 +36,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 			return new XZSampler(
 				this.condition.map(cc -> cc.compileSampler(context)),
 				this.gridDimensions.horizontal,
+				this.metric,
 				this.jitter,
 				this.returnType,
 				this.salt
@@ -41,6 +45,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 		return new XYZSampler(
 			this.condition.map(cc -> cc.compileSampler(context)),
 			this.gridDimensions,
+			this.metric,
 			this.jitter,
 			this.returnType,
 			this.salt
@@ -50,13 +55,19 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 	@Override
 	public DensityFunction rewriteChildren(DfRewriteRule rule) {
 		Optional<CellCondition> condition = this.condition.map(c -> c.rewriteChildren(rule));
-		return condition == this.condition ? this : new CellularDensityFunction(condition, this.gridDimensions, this.jitter, this.returnType, this.salt);
+		return condition == this.condition ? this : new CellularDensityFunction(condition, this.gridDimensions, this.metric, this.jitter, this.returnType, this.salt);
 	}
 	
 	@Override
 	public Interval range() {
-		// TODO: Fix
-		return Interval.INFINITE;
+		Interval baseInterval;
+		if (this.returnType.equals(ReturnType.CELL_VALUE) || this.returnType.equals(ReturnType.DISTANCE_2_DIV)) {
+			baseInterval = Interval.of(0, 1);
+		} else {
+			baseInterval = Interval.of(0, Float.POSITIVE_INFINITY);
+		}
+		
+		return this.condition.map(condition -> Interval.encapsulating(baseInterval, Interval.ofExact(condition.fallbackValue()))).orElse(baseInterval);
 	}
 	
 	@Override
@@ -102,7 +113,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 		
 		public record Sampler(DensitySampler function, InclusiveRange<Float> range, float fallbackValue) {}
 	}
-	public record XZSampler(Optional<CellCondition.Sampler> condition, int gridWidth, float jitter, ReturnType returnType, int salt) implements DensitySampler {
+	public record XZSampler(Optional<CellCondition.Sampler> condition, int gridWidth, DistanceMetric metric, float jitter, ReturnType returnType, int salt) implements DensitySampler {
 		@Override
 		public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
 			int index = 0;
@@ -251,7 +262,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 					
 					int dx = targetX - blockX;
 					int dz = targetZ - blockZ;
-					float distance = Mth.length(dx, dz);
+					float distance = this.metric.compute(dx, dz);
 					
 					if (distance < distance2) {
 						if (distance < distance1) {
@@ -301,7 +312,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 	}
 	
 	
-	public record XYZSampler(Optional<CellCondition.Sampler> condition, GridDimensions gridSize, float jitter, ReturnType returnType, int salt) implements DensitySampler {
+	public record XYZSampler(Optional<CellCondition.Sampler> condition, GridDimensions gridSize, DistanceMetric metric, float jitter, ReturnType returnType, int salt) implements DensitySampler {
 		@Override
 		public void sampleVolume(SamplerContext context, DensityBuffer outputBuffer, DensityVolume volume) {
 			int index = 0;
@@ -354,7 +365,7 @@ public record CellularDensityFunction(Optional<CellCondition> condition, GridDim
 						int dx = targetX - blockX;
 						int dy = targetY - blockY;
 						int dz = targetZ - blockZ;
-						float distance = Mth.length(dx, dy, dz);
+						float distance = this.metric.compute(dx, dy, dz);
 						
 						if (distance < distance2) {
 							if (distance < distance1) {

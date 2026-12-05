@@ -4,21 +4,39 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import dev.worldgen.lithostitched.impl.Lithostitched;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Vec3i;
 import net.minecraft.util.Interval;
+import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.context.ContextKey;
+import net.minecraft.util.context.ContextMap;
 import net.minecraft.world.level.levelgen.densityfunction.*;
 
 public record AnchoredFunction(Anchor anchor, boolean sampleOnce, DensityFunction input) implements DensityFunction {
+	private static final int ONE_MILLION = 1000000;
+	
 	public static final ContextKey<Vec3i> ABSOLUTE_POS = new ContextKey<>(Lithostitched.id("absolute_pos"));
 	public static final ContextKey<Vec3i> RELATIVE_POS = new ContextKey<>(Lithostitched.id("relative_pos"));
+	public static final ContextKey<Vec3i> RANDOM_SALTED_POS = new ContextKey<>(Lithostitched.id("random_salted_pos"));
 	
 	public static final MapCodec<AnchoredFunction> CODEC = RecordCodecBuilder.mapCodec(i -> i.group(
 		Anchor.CODEC.fieldOf("anchor").forGetter(AnchoredFunction::anchor),
 		Codec.BOOL.optionalFieldOf("sample_once", false).forGetter(AnchoredFunction::sampleOnce),
 		DensityFunction.CODEC.fieldOf("input").forGetter(AnchoredFunction::input)
 	).apply(i, AnchoredFunction::new));
+	
+	public static ContextMap buildContext(Vec3i absolute, Vec3i relative, RandomSource random) {
+		return ContextMap.builder()
+			.set(AnchoredFunction.ABSOLUTE_POS, absolute)
+			.set(AnchoredFunction.RELATIVE_POS, relative)
+			.set(RANDOM_SALTED_POS, new Vec3i(
+				random.nextIntBetweenInclusive(-ONE_MILLION, ONE_MILLION),
+				random.nextIntBetweenInclusive(-ONE_MILLION, ONE_MILLION),
+				random.nextIntBetweenInclusive(-ONE_MILLION, ONE_MILLION)
+			))
+			.build();
+	}
 	
 	@Override
 	public DensitySampler compileSampler(CompileContext context) {
@@ -51,7 +69,9 @@ public record AnchoredFunction(Anchor anchor, boolean sampleOnce, DensityFunctio
 	
 	public enum Anchor implements StringRepresentable {
 		ABSOLUTE("absolute", ABSOLUTE_POS),
-		RELATIVE("relative", RELATIVE_POS);
+		RELATIVE("relative", RELATIVE_POS),
+		RANDOM_SALTED("random_salted", RANDOM_SALTED_POS),
+		;
 		
 		public static final Codec<Anchor> CODEC = StringRepresentable.fromValues(Anchor::values);
 		

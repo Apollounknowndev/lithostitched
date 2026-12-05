@@ -258,9 +258,13 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 		int quartY = QuartPos.fromBlock(pos.getY());
 		int quartZ = QuartPos.fromBlock(pos.getZ());
 		Holder<Biome> biome = this.directDelegate.createResolver(climate).getNoiseBiome(quartX, quartY, quartZ);
-		//Identifier region = this.regionManager.getRegion(pos.getX(), pos.getY(), pos.getZ(), samplers, biome).identifier();
-		//int rawValue = this.regionManager.getRegionValue(pos.getX(), pos.getY(), pos.getZ(), samplers, biome);
-		return String.format("Region: %s (Raw value: %s)", "region", "rawValue");
+		
+		var densities = getDensitiesInChunk(samplers, null);
+		
+		Identifier region = this.regionManager.getRegion(pos.getX(), pos.getY(), pos.getZ(), densities, biome).identifier();
+		int rawValue = this.regionManager.getRegionValue(pos.getX(), pos.getY(), pos.getZ(), densities, biome);
+		
+		return String.format("Region: %s (Raw value: %s)", region, rawValue);
 	}
 	
 	private static BiomeSource getRootSource(BiomeSource currentSource) {
