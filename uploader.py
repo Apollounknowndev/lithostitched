@@ -5,8 +5,10 @@ import json
 # Per-mod: Update this for each mod!!!
 
 MOD_ID = "lithostitched"
-MOD_VERSION = "2.0.7"
+MOD_VERSION = "2.0.8"
 CHANGELOG = """
+## Additions
+
 - Added the `density` feature type and `density` processor types, both allowing you to set blocks based on density functions.
 - Added the `anchored` density function type. This function allows recontextualizing the sample position in the aforementioned `density` feature/processor types.
 - Added the `atan2` and `remainder` density function types.
@@ -14,13 +16,15 @@ CHANGELOG = """
 - Added the `any_of`, `all_of`, and `not` types to the holder target system. This means you can now do things like apply a modifier if the input is *not* in a tag.
 - Added the `structure/from_biome` holder target type. This allows you to target all structures that spawn in a given biome.
 
+## Changes
 
 - Added an optional `metric` field to the `cellular` density function type, allowing you to choose from more distance metrics than just the default Euclidean.
 - Made the `shift_x/y/z` fields on the `shift` density function type optional.
+
+## Fixes
+
+- Color fields in `set_biome_effects` now correctly accept hex code inputs.
 - Optimized the `shift` density function type if all shift functions are constant.
--
-
-
 - Optimized density function sampling in biome injections.
 - Fixed structure attributes not applying when injected with the `set_structure_attributes` modifier.
 """

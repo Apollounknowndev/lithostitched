@@ -19,10 +19,10 @@ public record BiomeEffects(
     Optional<Integer> grassColor, Optional<BiomeSpecialEffects.GrassColorModifier> grassColorModifier
 ) {
     public static final Codec<BiomeEffects> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-        Codec.INT.optionalFieldOf("water_color").forGetter(BiomeEffects::waterColor),
-        Codec.INT.optionalFieldOf("foliage_color").forGetter(BiomeEffects::foliageColor),
-        Codec.INT.optionalFieldOf("dry_foliage_color").forGetter(BiomeEffects::dryFoliageColor),
-        Codec.INT.optionalFieldOf("grass_color").forGetter(BiomeEffects::grassColor),
+        ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("water_color").forGetter(BiomeEffects::waterColor),
+	    ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("foliage_color").forGetter(BiomeEffects::foliageColor),
+	    ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("dry_foliage_color").forGetter(BiomeEffects::dryFoliageColor),
+	    ExtraCodecs.STRING_RGB_COLOR.optionalFieldOf("grass_color").forGetter(BiomeEffects::grassColor),
         BiomeSpecialEffects.GrassColorModifier.CODEC.optionalFieldOf("grass_color_modifier").forGetter(BiomeEffects::grassColorModifier)
     ).apply(instance, BiomeEffects::new));
 }
