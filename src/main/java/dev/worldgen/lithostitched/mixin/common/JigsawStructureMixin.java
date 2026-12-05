@@ -45,7 +45,7 @@ public class JigsawStructureMixin {
                 startJigsawName,
                 ConstantInt.of(size),
                 false,
-                ConstantHeight.of(VerticalAnchor.BOTTOM),
+                ConstantHeight.of(VerticalAnchor.bottom()),
                 useExpansionHack,
                 heightmapProjection.map(Either::right),
                 MaxDistanceFromCenter.of(maxDistToCenter.horizontal(), maxDistToCenter.vertical()),

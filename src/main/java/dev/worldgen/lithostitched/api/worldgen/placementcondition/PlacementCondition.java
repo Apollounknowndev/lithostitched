@@ -1,17 +1,19 @@
 package dev.worldgen.lithostitched.api.worldgen.placementcondition;
 
+import com.mojang.datafixers.util.Either;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.MapCodec;
 import dev.worldgen.lithostitched.api.registry.LithostitchedRegistries;
 import dev.worldgen.lithostitched.impl.worldgen.placementcondition.AllOfPlacementCondition;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.Registry;
-import net.minecraft.core.RegistryAccess;
+import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
@@ -46,15 +48,27 @@ public interface PlacementCondition {
 
     MapCodec<? extends PlacementCondition> codec();
 
-    record Context(RegistryAccess registries, ChunkGenerator generator, LevelHeightAccessor heightAccessor, RandomState randomState, BiomeResolver biomeResolver, long seed) {
+    record Context(HolderGetter.Provider registries, ChunkGenerator generator, LevelHeightAccessor heightAccessor, RandomState randomState, Either<BiomeResolver, NoiseBiomeResolver> biomeResolver, long seed) {
         private static Context create(Structure.GenerationContext context) {
-            return new Context(context.registryAccess(), context.chunkGenerator(), context.heightAccessor(), context.randomState(), context.biomeResolver(), context.seed());
+            return new Context(context.registryAccess(), context.chunkGenerator(), context.heightAccessor(), context.randomState(), Either.right(context.noiseBiomeResolver()), context.seed());
         }
 
         private static Context create(PlacementContext context) {
-            WorldGenLevel level = context.getLevel();
-            RandomState randomState = level.getLevel().getChunkSource().randomState();
-            return new Context(level.registryAccess(), context.generator(), level, randomState, level, level.getSeed());
+            WorldGenLevel level = context.level();
+	        ServerChunkCache chunkSource = level.getLevel().getChunkSource();
+            RandomState randomState = chunkSource.randomState();
+            return new Context(level.registryAccess(), context.generator(), level, randomState, Either.left(level.getLevel()), level.getSeed());
         }
+		
+		public Holder<Biome> getBiome(BlockPos pos) {
+			return this.biomeResolver.map(
+				resolver -> resolver.getBiome(pos),
+				resolver -> resolver.getNoiseBiome(
+					SectionPos.blockToSectionCoord(pos.getX()),
+					SectionPos.blockToSectionCoord(pos.getY()),
+					SectionPos.blockToSectionCoord(pos.getZ())
+				)
+			);
+		}
     }
 }

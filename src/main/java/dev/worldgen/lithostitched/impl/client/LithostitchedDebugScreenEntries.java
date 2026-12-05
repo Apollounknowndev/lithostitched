@@ -1,13 +1,12 @@
 package dev.worldgen.lithostitched.impl.client;
 
-import dev.worldgen.lithostitched.impl.Lithostitched;
 import dev.worldgen.lithostitched.impl.worldgen.biomeinjector.internal.InjectorBiomeSource;
 import dev.worldgen.lithostitched.impl.worldgen.structure.StructureAttributeHandler;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.debug.DebugGroup;
 import net.minecraft.client.gui.components.debug.DebugScreenEntry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.Entity;
@@ -16,7 +15,7 @@ import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
 
 public class LithostitchedDebugScreenEntries {
-	private static final Identifier GROUP = Lithostitched.id(Lithostitched.MOD_ID);
+	private static final DebugGroup GROUP = DebugGroup.Builder.titled("Lithostitched").withAccentColor(0x637963).build();
 	
 	public static DebugScreenEntry REGION = ((displayer, serverOrClientLevel, _, _) -> {
 		Minecraft minecraft = Minecraft.getInstance();

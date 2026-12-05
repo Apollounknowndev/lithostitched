@@ -28,13 +28,4 @@ public class EnvironmentAttributeProbeMixin {
 		BiomeWeightingDuck duck = (BiomeWeightingDuck) this.biomeInterpolator;
 		duck.lithostitched$clear();
 	}
-	
-	@Inject(
-		method = "lambda$tick$0",
-		at = @At("TAIL")
-	)
-	private void collectTimelineWeights(double weight, Holder<Biome> biome, CallbackInfo ci) {
-		BiomeWeightingDuck duck = (BiomeWeightingDuck) this.biomeInterpolator;
-		duck.lithostitched$accumulate(weight, biome);
-	}
 }

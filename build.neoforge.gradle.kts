@@ -3,7 +3,7 @@ plugins {
     id("neoforge-mutex")
 }
 
-version = "${property("mod.version")}-neoforge-26.3"
+version = "${property("mod.version")}-neoforge-26.4"
 base.archivesName = property("mod.id") as String
 
 val requiredJava = when {

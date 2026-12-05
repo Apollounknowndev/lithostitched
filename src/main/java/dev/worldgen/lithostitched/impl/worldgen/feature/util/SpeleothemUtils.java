@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 
-public class DripstoneUtils {
+public class SpeleothemUtils {
     public static double getDripstoneHeight(double xzDistanceFromCenter, double speleothemRadius, double scale, double bluntness) {
         if (xzDistanceFromCenter < bluntness) {
             xzDistanceFromCenter = bluntness;
@@ -43,11 +43,11 @@ public class DripstoneUtils {
     }
 
     public static boolean isEmptyOrWater(LevelAccessor level, BlockPos pos) {
-        return level.isStateAtPosition(pos, DripstoneUtils::isEmptyOrWater);
+        return level.isStateAtPosition(pos, SpeleothemUtils::isEmptyOrWater);
     }
 
     public static boolean isEmptyOrWaterOrLava(LevelAccessor level, BlockPos pos) {
-        return level.isStateAtPosition(pos, DripstoneUtils::isEmptyOrWaterOrLava);
+        return level.isStateAtPosition(pos, SpeleothemUtils::isEmptyOrWaterOrLava);
     }
 
     public static boolean isReplaceableOrLava(BlockState state, HolderSet<Block> replaceable) {

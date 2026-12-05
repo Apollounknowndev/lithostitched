@@ -3,6 +3,7 @@ package dev.worldgen.lithostitched.mixin.common.template.mansion;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.worldgen.lithostitched.impl.duck.RegistryHolder;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.world.level.levelgen.structure.structures.WoodlandMansionPieces;
 import org.spongepowered.asm.mixin.Mixin;
@@ -10,15 +11,15 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(WoodlandMansionPieces.MansionPiecePlacer.class)
 public class PiecePlacerMixin implements RegistryHolder {
-    private RegistryAccess registries;
+    private HolderGetter.Provider registries;
 
     @Override
-    public RegistryAccess getRegistries() {
+    public HolderGetter.Provider getRegistries() {
         return this.registries;
     }
 
     @Override
-    public void setRegistries(RegistryAccess registries) {
+    public void setRegistries(HolderGetter.Provider registries) {
         this.registries = registries;
     }
 

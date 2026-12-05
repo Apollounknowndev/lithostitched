@@ -14,7 +14,7 @@ import net.minecraft.world.level.levelgen.densityfunction.DfRewriteRule;
  */
 public record MergedFunction(DensityFunction original, DensityFunction wrapped, DensityFunction full) implements DensityFunction {
     public static final MapCodec<DensityFunction> CODEC = DensityFunction.CODEC.xmap(
-        df -> df instanceof DensityFunctions.HolderHolder(Holder<DensityFunction> holder) ? holder.value() : df,
+        df -> df instanceof DensityFunctions.HolderHolder holderHolder ? holderHolder.function().value() : df,
         MergedFunction::unwrappedOriginal
     ).fieldOf("original");
 

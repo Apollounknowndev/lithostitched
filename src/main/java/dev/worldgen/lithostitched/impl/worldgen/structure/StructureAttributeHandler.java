@@ -15,7 +15,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.attribute.EnvironmentAttributeMap;
 import net.minecraft.world.level.StructureManager;
-import net.minecraft.world.level.levelgen.structure.Structure;
+import net.minecraft.world.level.levelgen.structure.Structure;import net.minecraft.world.level.levelgen.structure.StructureStart;
 
 import java.util.HashMap;
 import java.util.Map;import java.util.UUID;
@@ -42,7 +42,9 @@ public class StructureAttributeHandler {
 			BlockPos pos = player.blockPosition();
 			if (!level.isLoaded(pos)) continue;
 			
-			Structure structure = manager.getStructureWithPieceAt(pos, holder -> true).getStructure();
+			StructureStart start = manager.getStructureWithPieceAt(pos, holder -> true);
+			Structure structure = start == null ? null : start.getStructure();
+			
    			if (hasStructureNotChanged(player, structure)) continue;
 			
 			if (structure == null) {
@@ -50,7 +52,7 @@ public class StructureAttributeHandler {
 				continue;
 			}
 			if (structure instanceof DelegatingStructure delegating) {
-				EnvironmentAttributeMap attributes = (EnvironmentAttributeMap) delegating.config().attributes();
+				EnvironmentAttributeMap attributes = delegating.config().attributes();
 				if (!attributes.keySet().isEmpty()) {
 					updateAttributes(player, ops, structure);
 				}
@@ -72,7 +74,7 @@ public class StructureAttributeHandler {
 			sendPacket(player, ApplyStructureAttributesPacket.createEmpty());
 		}
 		if (structure instanceof DelegatingStructure delegating) {
-			sendPacket(player, ApplyStructureAttributesPacket.create(ops, (EnvironmentAttributeMap) delegating.config().attributes()));
+			sendPacket(player, ApplyStructureAttributesPacket.create(ops, delegating.config().attributes()));
 		}
 	}
 	

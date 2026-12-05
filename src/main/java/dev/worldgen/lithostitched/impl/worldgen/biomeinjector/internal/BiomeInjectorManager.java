@@ -52,7 +52,7 @@ public class BiomeInjectorManager {
 			ChunkGenerator generator = entry.getValue().generator();
 			if (!(generator instanceof NoiseBasedChunkGenerator noiseGenerator)) continue;
 			
-			RandomState randomState = RandomState.create(registries.lookupOrThrow(Registries.NOISE), seed, noiseGenerator.generatorSettings().value());
+			RandomState randomState = RandomState.createForTesting(registries.lookupOrThrow(Registries.NOISE), seed, noiseGenerator.generatorSettings().value());
 			
 			Map<ResourceKey<Region>, Region> regions = new HashMap<>();
 			registries
