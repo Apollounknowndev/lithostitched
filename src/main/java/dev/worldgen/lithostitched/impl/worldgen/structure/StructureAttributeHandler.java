@@ -18,14 +18,18 @@ import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.levelgen.structure.Structure;
 
 import java.util.HashMap;
-import java.util.Map;
+import java.util.Map;import java.util.UUID;
 
 public class StructureAttributeHandler {
 	public static final int DELAY_BETWEEN_STRUCTURE_CHECKS = 5;
 	public static final int STRUCTURE_ATTRIBUTE_LERP = 40;
 	
-	private static final Map<ServerPlayer, Structure> playersToStructures = new HashMap<>();
+	private static final Map<UUID, Structure> playersToStructures = new HashMap<>();
 	private static int delay = DELAY_BETWEEN_STRUCTURE_CHECKS;
+	
+	public static Structure getStructure(UUID uuid) {
+		return playersToStructures.get(uuid);
+	}
 	
 	public static void tick(ServerLevel level) {
 		delay--;
@@ -55,15 +59,15 @@ public class StructureAttributeHandler {
 	}
 	
 	public static void disconnect(ServerPlayer player) {
-		playersToStructures.remove(player);
+		playersToStructures.remove(player.getUUID());
 	}
 	
 	private static boolean hasStructureNotChanged(ServerPlayer player, Structure structure) {
-		return structure == playersToStructures.getOrDefault(player, null);
+		return structure == playersToStructures.getOrDefault(player.getUUID(), null);
 	}
 	
 	private static void updateAttributes(ServerPlayer player, DynamicOps<Tag> ops, Structure structure) {
-		playersToStructures.put(player, structure);
+		playersToStructures.put(player.getUUID(), structure);
 		if (structure == null) {
 			sendPacket(player, ApplyStructureAttributesPacket.createEmpty());
 		}

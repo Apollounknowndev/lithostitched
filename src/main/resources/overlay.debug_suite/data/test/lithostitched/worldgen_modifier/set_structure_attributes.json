@@ -1,0 +1,37 @@
+{
+  "type": "lithostitched:set_structure_attributes",
+  "structures": "minecraft:trial_chambers",
+  "attributes": {
+    "minecraft:audio/background_music": {
+      "default": {
+        "max_delay": 24000,
+        "min_delay": 12000,
+        "sound": "minecraft:music.overworld.deep_dark"
+      }
+    },
+    "minecraft:gameplay/increased_fire_burnout": true,
+    "minecraft:visual/sky_color": "#000000",
+    "minecraft:visual/fog_color": "#203035",
+    "minecraft:visual/fog_start_distance": 64,
+    "minecraft:visual/fog_end_distance": 128,
+    "minecraft:visual/water_fog_color": "#17143A",
+    "minecraft:visual/ambient_particles": [
+      {
+        "particle": {
+          "type": "minecraft:ash"
+        },
+        "probability": 0.0016
+      },
+      {
+        "particle": {
+          "type": "minecraft:trial_spawner_detection_ominous"
+        },
+        "probability": 0.00005
+      }
+    ],
+    "minecraft:visual/sunrise_sunset_color": "#00000000",
+    "minecraft:visual/cloud_color": "#00000000",
+    "minecraft:visual/block_light_tint": "#92adad",
+    "minecraft:visual/ambient_light_color": "#050505"
+  }
+}

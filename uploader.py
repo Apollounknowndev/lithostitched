@@ -5,29 +5,24 @@ import json
 # Per-mod: Update this for each mod!!!
 
 MOD_ID = "lithostitched"
-MOD_VERSION = "2.0.6"
+MOD_VERSION = "2.0.7"
 CHANGELOG = """
-- Introduced a system for alternate targeting in worldgen modifiers.
-    - Instead of a target being a "single_id", ["id","list"], or a "tag", there is an object format with a custom targeting type. The targeting types are:
-        - `lithostitched:any` -> Matches all entries in the registry
-        - `lithostitched:regex` -> Matches all entries in the registry whose ids match the given regex pattern
-        - `lithostitched:biome/climate` -> Matches all biomes within given climate ranges
-        - `lithostitched:biome/has_feature` -> Matches all biomes that have a given placed feature
-- Fixed various places where processor list injections didn't apply.
-    - Any template pool element nested inside a `list_pool_element` (primarily impacts Pillager Outpost towers)
-    - Planks, logs, and chains in mineshafts
-    - Leaves, vines, and surrounding netherrack in ruined portals
-    - Sand and suspicious sand in desert temples
-    - Dried ghasts in nether fossils
-    - Spawners in strongholds and nether fortresses
-    - Cobblestone extensions in woodland mansions
-    - Chests in various structures
-- Added two new block tags in tandem with the previous changes to allow smoother palette swapping of vanilla structures.
-    - `#lithostitched:supports_mineshaft_extension` -> Blocks in this tag can have log and chain extensions built off of them.
-    - `#lithostitched:supports_ruined_portal_leaves` -> Blocks in this tag can have leaves from overgrown ruined portals spawn on them.
-- Fixed a freeze that would infrequently occur from the `lithostitched:matching_biomes` processor condition.
-- Fixed `wrapped_marker` and `original_marker` functions not functioning as expected if nested in more than one layer of density functions.
-- Fixed `wrap_aquifers` modifier not being registered. Oops.
+- Added the `density` feature type and `density` processor types, both allowing you to set blocks based on density functions.
+- Added the `anchored` density function type. This function allows recontextualizing the sample position in the aforementioned `density` feature/processor types.
+- Added the `atan2` and `remainder` density function types.
+- Added the `passthrough` block state provider, always returning the current block.
+- Added the `any_of`, `all_of`, and `not` types to the holder target system. This means you can now do things like apply a modifier if the input is *not* in a tag.
+- Added the `structure/from_biome` holder target type. This allows you to target all structures that spawn in a given biome.
+
+
+- Added an optional `metric` field to the `cellular` density function type, allowing you to choose from more distance metrics than just the default Euclidean.
+- Made the `shift_x/y/z` fields on the `shift` density function type optional.
+- Optimized the `shift` density function type if all shift functions are constant.
+-
+
+
+- Optimized density function sampling in biome injections.
+- Fixed structure attributes not applying when injected with the `set_structure_attributes` modifier.
 """
 UPLOAD_VERSIONS = [
     ("fabric", "26.3"),

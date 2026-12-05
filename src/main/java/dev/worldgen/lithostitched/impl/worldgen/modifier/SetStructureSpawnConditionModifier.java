@@ -43,9 +43,13 @@ public record SetStructureSpawnConditionModifier(Optional<LoadPredicate> predica
             delegating.config().setSpawnCondition(this.spawnCondition, this.append);
         } else {
             if (structure instanceof Holder.Reference<Structure> reference) {
-                final Structure delegating = new DelegatingStructure(new DelegatingConfig(Holder.direct(structure.value()), Optional.of(this.spawnCondition)));
+				Structure original = structure.value();
+                final Structure delegating = new DelegatingStructure(new DelegatingConfig(Holder.direct(original), Optional.of(this.spawnCondition)));
                 ((HolderReferenceAccessor<Structure>)structure).setValue(delegating);
-                ((MappedRegistryAccessor<Structure>) Lithostitched.registry(registries, Registries.STRUCTURE)).getByValue().put(delegating, reference);
+	            
+				var registryAccessor = ((MappedRegistryAccessor<Structure>) Lithostitched.registry(registries, Registries.STRUCTURE));
+	            registryAccessor.getByValue().put(delegating, reference);
+	            registryAccessor.getToId().put(delegating, registryAccessor.getToId().getInt(original));
             }
         }
     }
