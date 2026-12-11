@@ -12,8 +12,12 @@ import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Mixin(EnvironmentAttributeSystem.ValueSampler.class)
@@ -24,6 +28,27 @@ public class EnvironmentAttributeSystemValueSamplerMixin<Value> {
 	
 	@Shadow
 	private int cacheTickId;
+
+	@Unique
+	private List<EnvironmentAttributeLayer<Value>> lithostitched$ordinaryLayers;
+
+	@Unique
+	private List<PositionalTimeBasedLayer<Value>> lithostitched$timelineLayers;
+
+	@Inject(method = "<init>", at = @At("RETURN"))
+	private void lithostitched$partitionLayers(CallbackInfo ci) {
+		var ordinaryLayers = new ArrayList<EnvironmentAttributeLayer<Value>>();
+		var timelineLayers = new ArrayList<PositionalTimeBasedLayer<Value>>();
+		for (EnvironmentAttributeLayer<Value> layer : this.layers) {
+			if (layer instanceof PositionalTimeBasedLayer<Value> timelineLayer) {
+				timelineLayers.add(timelineLayer);
+			} else {
+				ordinaryLayers.add(layer);
+			}
+		}
+		this.lithostitched$ordinaryLayers = timelineLayers.isEmpty() ? this.layers : List.copyOf(ordinaryLayers);
+		this.lithostitched$timelineLayers = List.copyOf(timelineLayers);
+	}
 	
 	@Definition(id = "layers", field = "Lnet/minecraft/world/attribute/EnvironmentAttributeSystem$ValueSampler;layers:Ljava/util/List;")
 	@Expression("this.layers")
@@ -35,6 +60,9 @@ public class EnvironmentAttributeSystemValueSamplerMixin<Value> {
 		at = @At("MIXINEXTRAS:EXPRESSION")
 	)
 	private List<EnvironmentAttributeLayer<Value>> removeBiomeTimelineLayers(List<EnvironmentAttributeLayer<Value>> layers) {
+		if (layers == this.layers) {
+			return this.lithostitched$ordinaryLayers;
+		}
 		return layers.stream().filter(layer -> (!(layer instanceof PositionalTimeBasedLayer<Value>))).toList();
 	}
 	
@@ -46,8 +74,8 @@ public class EnvironmentAttributeSystemValueSamplerMixin<Value> {
 		)
 	)
 	private Value applyBiomeTimelineLayers(EnvironmentAttribute<Value> attribute, Value result, Operation<Value> operation, @Local(ordinal = 0) Vec3 pos, @Local(ordinal = 0) SpatialAttributeInterpolator biomeInterpolator) {
-		for (EnvironmentAttributeLayer<Value> layer : this.layers.stream().filter(layer -> (layer instanceof PositionalTimeBasedLayer<Value>)).toList()) {
-			result = ((PositionalTimeBasedLayer<Value>)layer).applyPositionalTimeBased(result, this.cacheTickId, pos, biomeInterpolator);
+		for (int index = 0; index < this.lithostitched$timelineLayers.size(); index++) {
+			result = this.lithostitched$timelineLayers.get(index).applyPositionalTimeBased(result, this.cacheTickId, pos, biomeInterpolator);
 		}
 		return operation.call(attribute, result);
 	}
