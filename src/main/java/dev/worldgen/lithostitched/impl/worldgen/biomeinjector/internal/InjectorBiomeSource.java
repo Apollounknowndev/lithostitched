@@ -162,7 +162,8 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 		BiomeResolver baseResolver = this.directDelegate.createResolverForChunk(sampler, minQuartX, minQuartY, minQuartZ, quartSizeX, quartSizeY, quartSizeZ);
 		DensitySamplerSet samplers = this.randomState.samplersWithContext(SamplerContext.builder().enableCaches().build());
 		DensityVolume volume = new DensityVolume(quartSizeX, quartSizeY, quartSizeZ, QuartPos.toBlock(minQuartX), QuartPos.toBlock(minQuartY), QuartPos.toBlock(minQuartZ), 4, 4, 4);
-		return (quartX, quartY, quartZ) -> this.getNoiseBiome(quartX, quartY, quartZ, baseResolver, sampler, getDensitiesInChunk(samplers, volume));
+		Map<DensityFunction, DensityGetter> densities = getDensitiesInChunk(samplers, volume);
+		return (quartX, quartY, quartZ) -> this.getNoiseBiome(quartX, quartY, quartZ, baseResolver, sampler, densities);
 	}
 	
 	@Override
