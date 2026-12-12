@@ -24,8 +24,12 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.*;
-import java.util.stream.Stream;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
 
 @Mixin(EnvironmentAttributeSystem.class)
 public class EnvironmentAttributeSystemMixin {
@@ -37,24 +41,30 @@ public class EnvironmentAttributeSystemMixin {
 		Registry<Biome> biomes = level.registryAccess().lookupOrThrow(Registries.BIOME);
 		BiomeManager biomeManager = level.getBiomeManager();
 		
-		Stream<EnvironmentAttribute<?>> attributesProvidedByBiomeTimelines = biomes.listElements().flatMap(biome ->
-			BiomeTimelineDuck.cast(biome.value()).lithostitched$getTimelines().stream().flatMap(timeline -> timeline.value().attributes().stream())
-		).distinct();
-		attributesProvidedByBiomeTimelines.forEach(attribute -> {
-			addBiomeTimelineLayerForAttribute(builder, attribute, biomes, biomeManager, level.clockManager());
+		Map<EnvironmentAttribute<?>, Map<Holder<Biome>, List<Timeline>>> timelinesByAttribute = new LinkedHashMap<>();
+		biomes.listElements().forEach(biome -> {
+			for (Holder<Timeline> timelineHolder : BiomeTimelineDuck.cast(biome.value()).lithostitched$getTimelines()) {
+				Timeline timeline = timelineHolder.value();
+				for (EnvironmentAttribute<?> attribute : timeline.attributes()) {
+					timelinesByAttribute.computeIfAbsent(attribute, ignored -> new HashMap<>())
+						.computeIfAbsent(biome, ignored -> new ArrayList<>()).add(timeline);
+				}
+			}
 		});
+		timelinesByAttribute.forEach((attribute, timelinesByBiome) ->
+			addBiomeTimelineLayerForAttribute(builder, attribute, timelinesByBiome, biomeManager, level.clockManager()));
 	}
 	
 	@Unique
-	private static <Value> void addBiomeTimelineLayerForAttribute(EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Value> attribute, Registry<Biome> biomes, BiomeManager biomeManager, ClockManager clockManager) {
+	private static <Value> void addBiomeTimelineLayerForAttribute(EnvironmentAttributeSystem.Builder builder, EnvironmentAttribute<Value> attribute, Map<Holder<Biome>, List<Timeline>> timelinesByBiome, BiomeManager biomeManager, ClockManager clockManager) {
 		Map<Holder<Biome>, List<TimeBased<Value>>> trackSamplersByBiome = new HashMap<>();
-		for (Holder<Biome> biome : biomes.asHolderIdMap()) {
-			List<TimeBased<Value>> trackSamplers = new ArrayList<>();
-			for (Holder<Timeline> timeline : BiomeTimelineDuck.cast(biome.value()).lithostitched$getTimelines()) {
-				trackSamplers.add(timeline.value().createTrackSampler(attribute, clockManager));
+		timelinesByBiome.forEach((biome, timelines) -> {
+			List<TimeBased<Value>> trackSamplers = new ArrayList<>(timelines.size());
+			for (Timeline timeline : timelines) {
+				trackSamplers.add(timeline.createTrackSampler(attribute, clockManager));
 			}
 			trackSamplersByBiome.put(biome, trackSamplers);
-		}
+		});
 		
 		((AttributeLayerBuilderDuck)builder).addPositionalTimeBasedLayer(
 			attribute,
