@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.structure.pools.StructurePoolElement;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
@@ -25,7 +26,10 @@ public class LithostitchedTemplates implements Iterable<StructurePoolElement> {
     }
 
     public List<StructurePoolElement> shuffle(RandomSource random) {
-        List<WeightedEntry> shuffled = Lists.newArrayList(this.entries.stream().map(WeightedEntry::copy).toList());
+        List<WeightedEntry> shuffled = new ArrayList<>(this.entries.size());
+        for (WeightedEntry entry : this.entries) {
+            shuffled.add(entry.copy());
+        }
         shuffled.forEach(entry -> entry.setRandom(random.nextFloat()));
         shuffled.sort(Comparator.comparingDouble(WeightedEntry::getRandWeight));
 
