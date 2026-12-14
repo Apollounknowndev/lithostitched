@@ -46,14 +46,14 @@ public record SetBiomeClimateModifier(Optional<LoadPredicate> predicate, int pri
     }
 
     public void applyModifier(Biome biome) {
-        var originalClimate = ((BiomeAccessor) (Object) biome).getClimateSettings();
+        var originalClimate = ((BiomeAccessor) (Object) biome).lithostitched$getClimateSettings();
 
         var hasPrecipitation = this.climateSettings.hasPrecipitation().orElse(originalClimate.hasPrecipitation());
         var temperature = this.climateSettings.temperature().orElse(originalClimate.temperature());
         var temperatureModifier = this.climateSettings.temperatureModifier().orElse(originalClimate.temperatureModifier());
         var downfall = this.climateSettings.downfall().orElse(originalClimate.downfall());
 
-        ((BiomeAccessor) (Object) biome).setClimateSettings(new Biome.ClimateSettings(hasPrecipitation, temperature, temperatureModifier, downfall));
+        ((BiomeAccessor) (Object) biome).lithostitched$setClimateSettings(new Biome.ClimateSettings(hasPrecipitation, temperature, temperatureModifier, downfall));
     }
 
     @Override

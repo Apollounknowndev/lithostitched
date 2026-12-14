@@ -42,7 +42,7 @@ public record ClimateTarget<T>(ResourceKey<Registry<T>> key, Optional<InclusiveR
 	}
 	
 	private boolean test(Biome biome) {
-		var climate = ((BiomeAccessor) (Object) biome).getClimateSettings();
+		var climate = ((BiomeAccessor) (Object) biome).lithostitched$getClimateSettings();
 		
 		if (!this.temperature.map(range -> range.isValueInRange(climate.temperature())).orElse(true)) return false;
 		if (!this.downfall.map(range -> range.isValueInRange(climate.downfall())).orElse(true)) return false;
