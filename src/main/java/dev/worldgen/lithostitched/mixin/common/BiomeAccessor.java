@@ -12,12 +12,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 @Mixin(Biome.class)
 public interface BiomeAccessor {
     @Accessor("climateSettings")
-    @Mutable
-    Biome.ClimateSettings getClimateSettings();
+    Biome.ClimateSettings lithostitched$getClimateSettings();
 
     @Accessor("climateSettings")
     @Mutable
-    void setClimateSettings(Biome.ClimateSettings climateSettings);
+    void lithostitched$setClimateSettings(Biome.ClimateSettings climateSettings);
 
     @Accessor("specialEffects")
     BiomeSpecialEffects getSpecialEffects();
