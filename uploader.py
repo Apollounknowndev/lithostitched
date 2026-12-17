@@ -5,9 +5,9 @@ import json
 # Per-mod: Update this for each mod!!!
 
 MOD_ID = "lithostitched"
-MOD_VERSION = "2.0.8+beta1"
+MOD_VERSION = "2.0.8"
 CHANGELOG = """
-Port to Fabric 26.4.
+- Port to Fabric 26.4.
 """
 UPLOAD_VERSIONS = [
     ("fabric", "26.4"),
