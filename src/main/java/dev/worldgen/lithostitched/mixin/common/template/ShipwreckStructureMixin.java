@@ -24,7 +24,8 @@ public class ShipwreckStructureMixin {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/levelgen/structure/structures/ShipwreckPieces;addRandomPiece(Lnet/minecraft/world/level/levelgen/structure/templatesystem/StructureTemplateManager;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/Rotation;Lnet/minecraft/world/level/levelgen/structure/pieces/StructurePiecesBuilder;Lnet/minecraft/util/RandomSource;Z)Lnet/minecraft/world/level/levelgen/structure/structures/ShipwreckPieces$ShipwreckPiece;"
-        )
+       ),
+		require = 0
     )
     private ShipwreckPieces.ShipwreckPiece useTemplateList(StructureTemplateManager templateManager, BlockPos pos, Rotation rotation, StructurePiecesBuilder builder, RandomSource random, boolean beached, Operation<ShipwreckPieces.ShipwreckPiece> operation, @Local(ordinal = 0, argsOnly = true) Structure.GenerationContext context) {
         if (!Lithostitched.breaksSeedParity()) {

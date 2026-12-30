@@ -23,7 +23,8 @@ public class NetherFossilStructureMixin {
         at = @At(
             value = "INVOKE",
             target = "Ljava/util/Optional;of(Ljava/lang/Object;)Ljava/util/Optional;"
-        )
+       ),
+		require = 0
     )
     private Optional<Structure.GenerationStub> useTemplateList(Object stub, Operation<Optional<Structure.GenerationStub>> operation, Structure.GenerationContext context, @Local(ordinal = 0) BlockPos pos) {
         if (!Lithostitched.breaksSeedParity()) {

@@ -24,7 +24,8 @@ public abstract class PortalRoomMixin extends StructurePiece implements Referenc
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/WorldGenLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
-        )
+       ),
+		require = 0
     )
     private boolean applyProcessorToSpawner(WorldGenLevel level, BlockPos pos, BlockState state, int flags, Operation<Boolean> operation) {
         return NonTemplateProcessorHelper.getProcessorAndApply(this, this.boundingBox, level, pos, state, flags, operation);

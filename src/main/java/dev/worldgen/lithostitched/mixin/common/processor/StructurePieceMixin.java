@@ -41,6 +41,26 @@ public class StructurePieceMixin implements ReferencePosDuck {
 		return NonTemplateProcessorHelper.getProcessorAndApply(this, this.boundingBox, level, pos, state, flags, operation, x, y, z);
 	}
 	
+	/*? if neoforge {*/
+	/* Youer (MohistMC hybrid) replaces ServerLevelAccessor#setBlock in
+	   StructurePiece#createChest with CraftBukkit block entity placement so plugins
+	   observe chest loot tables. Wrap that sink when the hybrid method is present,
+	   without referencing CraftBukkit classes at compile time. */
+	@WrapOperation(
+		method = {
+			"createChest(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/block/state/BlockState;)Z"
+		},
+		at = @At(
+			value = "INVOKE",
+			target = "Lnet/minecraft/world/level/levelgen/structure/StructurePiece;placeCraftBlockEntity(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/core/BlockPos;Lorg/bukkit/craftbukkit/block/CraftBlockEntityState;I)Z"
+	),
+		require = 0
+	)
+	private boolean applyProcessorCraftBukkit(StructurePiece piece, ServerLevelAccessor level, BlockPos pos, org.bukkit.craftbukkit.block.CraftBlockEntityState<?> state, int flags, Operation<Boolean> operation) {
+		return NonTemplateProcessorHelper.getProcessorAndApply(this, this.boundingBox, level, pos, state.getHandle(), flags, operation);
+	}
+	/*? }*/
+
 	@WrapOperation(
 		method = {
 			"createChest(Lnet/minecraft/world/level/ServerLevelAccessor;Lnet/minecraft/world/level/levelgen/structure/BoundingBox;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/world/level/block/state/BlockState;)Z"
@@ -48,7 +68,8 @@ public class StructurePieceMixin implements ReferencePosDuck {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/ServerLevelAccessor;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
-		)
+	),
+		require = 0
 	)
 	private boolean applyProcessor(ServerLevelAccessor level, BlockPos pos, BlockState state, int flags, Operation<Boolean> operation) {
 		return NonTemplateProcessorHelper.getProcessorAndApply(this, this.boundingBox, level, pos, state, flags, operation);

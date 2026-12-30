@@ -30,7 +30,18 @@ repositories {
 dependencies {
     implementation("de.marhali:json5-java:3.0.0")
 
+    // Optional compile-only hook for MohistMC/Youer hybrid servers.
+    // Never packaged or required at runtime on stock NeoForge.
+    compileOnly(files(rootProject.projectDir.resolve("libs/youer-stubs")))
+
     implementation("maven.modrinth:apollib:${property("deps.apollib")}")?.let { jarJar(it) }
+}
+
+
+// Exclude Fabric-only platform sources: Stonecutter's source preprocessing does not
+// delete files, and the NeoForge target has no Fabric API on its compile classpath.
+sourceSets.main.get().java {
+    setSrcDirs(listOf(file("build/generated/stonecutter/main/java")))
 }
 
 neoForge {
@@ -100,4 +111,17 @@ tasks {
         from(jar.flatMap { it.archiveFile }, named<Jar>("sourcesJar").flatMap { it.archiveFile })
         into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
     }
+}
+
+tasks.named("sourcesJar") { dependsOn("stonecutterGenerate") }
+tasks.named("compileJava") { dependsOn("stonecutterGenerate") }
+
+dependencies {
+    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+}
+
+tasks.test {
+    useJUnitPlatform()
+    workingDir = rootProject.projectDir
 }

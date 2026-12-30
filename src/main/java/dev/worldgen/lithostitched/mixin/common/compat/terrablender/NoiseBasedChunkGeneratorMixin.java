@@ -21,7 +21,8 @@ public class NoiseBasedChunkGeneratorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/levelgen/BelowZeroRetrogen;getBiomeResolver(Lnet/minecraft/world/level/biome/BiomeResolver;Lnet/minecraft/world/level/chunk/ChunkAccess;)Lnet/minecraft/world/level/biome/BiomeResolver;"
-		)
+	),
+		require = 0
 	)
 	private BiomeResolver unwrapInjector(BiomeResolver unfinishedResolver, ChunkAccess protoChunk, Operation<BiomeResolver> operator, @Share("injector") LocalRef<InjectorBiomeSource> ref) {
 		BiomeResolver resolver = operator.call(unfinishedResolver, protoChunk);
@@ -37,7 +38,8 @@ public class NoiseBasedChunkGeneratorMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/chunk/ChunkAccess;fillBiomesFromNoise(Lnet/minecraft/world/level/biome/BiomeResolver;)V"
-		)
+	),
+		require = 0
 	)
 	private void rewrapInjector(ChunkAccess protoChunk, BiomeResolver resolver, Operation<Void> operator, @Share("injector") LocalRef<InjectorBiomeSource> ref) {
 		InjectorBiomeSource injector = ref.get();

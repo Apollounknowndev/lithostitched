@@ -1,5 +1,6 @@
 pluginManagement {
     repositories {
+        maven("https://maven-central.storage-download.googleapis.com/maven2/") { name = "MavenCentralMirror" }
         mavenLocal()
         mavenCentral()
         gradlePluginPortal()
@@ -24,10 +25,9 @@ plugins {
 
 stonecutter {
     create(rootProject) {
-        version("fabric", "26.3").buildscript("build.fabric.gradle.kts")
         version("neoforge", "26.3").buildscript("build.neoforge.gradle.kts")
 
-        vcsVersion = "fabric"
+        vcsVersion = "neoforge"
     }
 }
 
