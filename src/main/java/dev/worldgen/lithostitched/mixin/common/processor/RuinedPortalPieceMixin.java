@@ -43,7 +43,8 @@ public abstract class RuinedPortalPieceMixin extends StructurePiece implements R
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/LevelAccessor;setBlockAndUpdate(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;)Z"
-        )
+       ),
+		require = 0
     )
     private boolean applyProcessorToExtraBits(LevelAccessor level, BlockPos pos, BlockState state, Operation<Boolean> original) {
         Optional<StructureProcessorList> processors = NonTemplateProcessorHelper.getProcessor(this, level);
@@ -63,7 +64,8 @@ public abstract class RuinedPortalPieceMixin extends StructurePiece implements R
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/block/state/BlockState;is(Ljava/lang/Object;)Z"
-        )
+       ),
+		require = 0
     )
     private boolean applyLeavesExtensionTag(BlockState state, Object object, Operation<Boolean> operation) {
         return operation.call(state, object) || state.is(LithostitchedBlockTags.SUPPORTS_RUINED_PORTAL_LEAVES);

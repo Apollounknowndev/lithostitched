@@ -25,7 +25,8 @@ public abstract class BeardifierMixin {
             ordinal = 0
             //? if neoforge
             //ordinal = 1
-        )
+       ),
+		require = 0
     )
     private static boolean overrideTerrainAdaptation(List<Beardifier.Rigid> list, Object rigid, Operation<Boolean> operation, @Local(ordinal = 0) StructurePiece structurePiece) {
         PoolElementStructurePiece piece = (PoolElementStructurePiece) structurePiece;

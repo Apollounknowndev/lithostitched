@@ -34,7 +34,8 @@ public class ChunkMapMixin {
         at = @At(
             value = "INVOKE",
             target = "Lnet/minecraft/world/level/levelgen/RandomState;create(Lnet/minecraft/core/HolderGetter;JLnet/minecraft/world/level/levelgen/NoiseGeneratorSettings;)Lnet/minecraft/world/level/levelgen/RandomState;"
-        )
+       ),
+		require = 0
     )
     private RandomState wrapNoiseRouter(HolderGetter<NormalNoise> noises, long seed, NoiseGeneratorSettings settings, Operation<RandomState> init, ServerLevel level, @Local(name = "registryAccess") RegistryAccess registryAccess) {
         NoiseGeneratorSettingsAccessor accessor = ((NoiseGeneratorSettingsAccessor)(Object) settings);

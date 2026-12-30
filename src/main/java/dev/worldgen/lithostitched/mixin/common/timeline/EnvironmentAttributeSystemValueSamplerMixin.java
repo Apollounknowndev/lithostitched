@@ -71,7 +71,8 @@ public class EnvironmentAttributeSystemValueSamplerMixin<Value> {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/attribute/EnvironmentAttribute;sanitizeValue(Ljava/lang/Object;)Ljava/lang/Object;"
-		)
+	),
+		require = 0
 	)
 	private Value applyBiomeTimelineLayers(EnvironmentAttribute<Value> attribute, Value result, Operation<Value> operation, @Local(ordinal = 0) Vec3 pos, @Local(ordinal = 0) SpatialAttributeInterpolator biomeInterpolator) {
 		for (int index = 0; index < this.lithostitched$timelineLayers.size(); index++) {

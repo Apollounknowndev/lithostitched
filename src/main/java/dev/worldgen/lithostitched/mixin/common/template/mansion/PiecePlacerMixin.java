@@ -27,7 +27,8 @@ public class PiecePlacerMixin implements RegistryHolder {
         at = @At(
             value = "NEW",
             target = "net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$FirstFloorRoomCollection"
-        )
+       ),
+		require = 0
     )
     private WoodlandMansionPieces.FirstFloorRoomCollection addFirstFloorRegistries(Operation<WoodlandMansionPieces.FirstFloorRoomCollection> operation) {
         var collection = operation.call();
@@ -40,7 +41,8 @@ public class PiecePlacerMixin implements RegistryHolder {
         at = @At(
             value = "NEW",
             target = "net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$SecondFloorRoomCollection"
-        )
+       ),
+		require = 0
     )
     private WoodlandMansionPieces.SecondFloorRoomCollection addSecondFloorRegistries(Operation<WoodlandMansionPieces.SecondFloorRoomCollection> operation) {
         var collection = operation.call();
@@ -53,7 +55,8 @@ public class PiecePlacerMixin implements RegistryHolder {
         at = @At(
             value = "NEW",
             target = "net/minecraft/world/level/levelgen/structure/structures/WoodlandMansionPieces$ThirdFloorRoomCollection"
-        )
+       ),
+		require = 0
     )
     private WoodlandMansionPieces.ThirdFloorRoomCollection addThirdFloorRegistries(Operation<WoodlandMansionPieces.ThirdFloorRoomCollection> operation) {
         var collection = operation.call();

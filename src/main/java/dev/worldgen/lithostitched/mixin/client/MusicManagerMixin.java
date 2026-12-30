@@ -18,7 +18,8 @@ public class MusicManagerMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/client/Minecraft;getMusicVolume()F"
-		)
+	),
+		require = 0
 	)
 	private float applyVolumeMultiplier(Minecraft minecraft, Operation<Float> operation) {
 		float baseVolume = operation.call(minecraft);

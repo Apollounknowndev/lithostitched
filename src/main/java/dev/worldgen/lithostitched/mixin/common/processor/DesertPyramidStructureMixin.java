@@ -19,11 +19,12 @@ public class DesertPyramidStructureMixin {
 		at = @At(
 			value = "INVOKE",
 			target = "Lnet/minecraft/world/level/WorldGenLevel;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
-		),
+	),
 		method = {
 			"afterPlace",
 			"placeSuspiciousSand"
-		}
+		},
+		require = 0
 	)
 	private static boolean applyProcessorToDesertTempleSand(WorldGenLevel level, BlockPos pos, BlockState state, int flags, Operation<Boolean> operation, @Local(ordinal = 0, argsOnly = true) BoundingBox chunkBB) {
 		var processorList = NonTemplateProcessorHelper.getProcessor(level, LithostitchedProcessorLists.DESERT_TEMPLE);
