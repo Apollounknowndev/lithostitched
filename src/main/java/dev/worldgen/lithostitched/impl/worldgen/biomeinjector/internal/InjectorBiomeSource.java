@@ -158,8 +158,11 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 	}
 	
 	@Override
-	public BiomeResolver createResolverForChunk(Sampler sampler, int minQuartX, int minQuartY, int minQuartZ, int quartSizeX, int quartSizeY, int quartSizeZ) {
+	public BiomeResolver createResolverForChunk(@Nullable Sampler sampler, int minQuartX, int minQuartY, int minQuartZ, int quartSizeX, int quartSizeY, int quartSizeZ) {
 		BiomeResolver baseResolver = this.directDelegate.createResolverForChunk(sampler, minQuartX, minQuartY, minQuartZ, quartSizeX, quartSizeY, quartSizeZ);
+		if (this.injectorsByType.isEmpty() || sampler == null) {
+			return baseResolver;
+		}
 		DensitySamplerSet samplers = this.randomState.samplersWithContext(SamplerContext.builder().enableCaches().build());
 		DensityVolume volume = new DensityVolume(quartSizeX, quartSizeY, quartSizeZ, QuartPos.toBlock(minQuartX), QuartPos.toBlock(minQuartY), QuartPos.toBlock(minQuartZ), 4, 4, 4);
 		Map<DensityFunction, DensityGetter> densities = getDensitiesInChunk(samplers, volume);
@@ -167,14 +170,17 @@ public class InjectorBiomeSource extends BiomeSource implements Cloneable {
 	}
 	
 	@Override
-	public BiomeResolver createResolver(Sampler sampler) {
+	public BiomeResolver createResolver(@Nullable Sampler sampler) {
 		BiomeResolver baseResolver = this.directDelegate.createResolver(sampler);
+		if (this.injectorsByType.isEmpty() || sampler == null) {
+			return baseResolver;
+		}
 		DensitySamplerSet samplers = this.randomState.samplersWithContext(SamplerContext.builder().enableCaches().build());
 		return (x, y, z) -> this.getNoiseBiome(x, y, z, baseResolver, sampler, getDensitiesInChunk(samplers, null));
 	}
 	
-	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, BiomeResolver baseResolver, Sampler climate, Map<DensityFunction, DensityGetter> densityGetters) {
-		if (this.injectorsByType.isEmpty()) {
+	public Holder<Biome> getNoiseBiome(int quartX, int quartY, int quartZ, BiomeResolver baseResolver, @Nullable Sampler climate, Map<DensityFunction, DensityGetter> densityGetters) {
+		if (this.injectorsByType.isEmpty() || climate == null) {
 			return baseResolver.getNoiseBiome(quartX, quartY, quartZ);
 		}
 		
